@@ -23,6 +23,9 @@ export type Blog = {
   createdAt: string | null;
   updatedAt: string | null;
   keywords: string;
+  /** Admin-panel posts carry the category itself; older posts only its numeric id. */
+  category?: { name: string; slug: string } | null;
+  categoryId?: number | null;
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -119,6 +122,10 @@ function toBlog(record: Record<string, unknown>): Blog | null {
   if (status && status !== "active") return null;
 
   const [firstPage] = getBlogBody(record);
+  const cat = isRecord(record.blogCategoryId) ? record.blogCategoryId : null;
+  const catName = cat ? getString(cat, "categoryName", "name") : "";
+  const catSlug = cat ? getString(cat, "categorySlug", "slug") : "";
+  const rawCatId = Number(record.category_id);
 
   return {
     slug,
@@ -132,6 +139,8 @@ function toBlog(record: Record<string, unknown>): Blog | null {
     createdAt: validDate(createdAt),
     updatedAt: validDate(updatedAt),
     keywords,
+    category: catName && catSlug ? { name: catName, slug: catSlug } : null,
+    categoryId: Number.isFinite(rawCatId) && rawCatId > 0 ? rawCatId : null,
   };
 }
 

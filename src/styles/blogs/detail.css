@@ -439,6 +439,7 @@
 .blog-post-tag-list {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
 }
 
@@ -527,9 +528,67 @@ a.blog-tag-chip:focus-visible {
   color: var(--hm-pink);
 }
 
-.blog-aside-categories {
-  max-height: 40vh;
+/* "+N more" tags button and its modal */
+.blog-tag-more {
+  cursor: pointer;
+  background: var(--hm-navy, #1b1446);
+  color: #fff;
+  border-color: var(--hm-navy, #1b1446);
+  font-family: inherit;
+}
+
+.blog-tags-dialog {
+  /* A global reset zeroes dialog margins; re-centre it in the viewport. */
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  width: min(520px, calc(100vw - 32px));
+  max-height: min(70vh, 560px);
+  padding: 20px 22px 22px;
+  border: 2px solid var(--hm-navy, #1b1446);
+  border-radius: 18px;
+  background: var(--hm-bg, #fffaf1);
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.45);
   overflow-y: auto;
+}
+
+.blog-tags-dialog::backdrop {
+  background: rgb(15 10 40 / 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.blog-tags-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.blog-tags-dialog-head h2 {
+  margin: 0;
+}
+
+.blog-tags-dialog-close {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Full list, no inner scrollbar; compact chips so every category is visible at once. */
+.blog-aside-categories .blog-post-tag-list {
+  gap: 6px;
+}
+
+.blog-aside-categories .blog-tag-chip {
+  padding: 5px 12px;
+  font-size: 13.5px;
+  line-height: 1.3;
 }
 
 /* ---------- Related blogs ---------- */

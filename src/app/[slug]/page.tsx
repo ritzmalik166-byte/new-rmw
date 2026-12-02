@@ -5,6 +5,7 @@ import { getCaseStudies, getCaseStudySlugs } from "@/lib/case-studies";
 import { BlogImage } from "@/components/blogs/BlogImage";
 import { BlogShare } from "@/components/blogs/BlogShare";
 import { BlogEnquiryForm } from "@/components/blogs/BlogEnquiryForm";
+import { BlogTags } from "@/components/blogs/BlogTags";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { articleJsonLd, blogFaqJsonLd, breadcrumbJsonLd } from "@/lib/schema";
 import { SEO_ORIGIN } from "@/lib/seo";
@@ -185,6 +186,14 @@ export default async function BlogDetailPage({
     ),
   ];
   const categories = isCaseStudy ? [] : await getCategories();
+  // This post's own category: matched by id (older posts) or name (admin-panel posts) so the
+  // link uses the same /category/{slug} as the sidebar list.
+  const postCategory = isCaseStudy
+    ? null
+    : categories.find((c) => blog.categoryId != null && c.id === blog.categoryId) ??
+      categories.find((c) => blog.category && c.name.toLowerCase() === blog.category.name.toLowerCase()) ??
+      blog.category ??
+      null;
   const relatedPool: { slug: string; title: string; image: string | null; createdAt: string | null }[] =
     isCaseStudy ? await getCaseStudies() : allBlogs;
   const relatedBlogs = relatedPool.filter((b) => b.slug !== blog.slug).slice(0, 3);
@@ -245,21 +254,20 @@ export default async function BlogDetailPage({
             {tags.length > 0 && (
               <div className="blog-post-tags">
                 <span className="blog-post-footer-label">Tags</span>
-                <div className="blog-post-tag-list">
-                  {tags.map((tag) => {
-                    const href = tagHref(tag);
-                    return href ? (
-                      <Link key={tag} href={href} className="blog-tag-chip">
-                        #{tag}
-                      </Link>
-                    ) : (
-                      <span key={tag} className="blog-tag-chip">
-                        #{tag}
-                      </span>
-                    );
-                  })}
-                </div>
+                <BlogTags tags={tags.map((tag) => ({ label: tag, href: tagHref(tag) ?? null }))} />
               </div>
+            )}
+            {categories.length > 0 && (
+              <nav className="blog-post-tags blog-aside-categories" aria-label="Blog categories">
+                <span className="blog-post-footer-label">Categories</span>
+                <div className="blog-post-tag-list">
+                  {categories.map((category) => (
+                    <Link key={category.slug} href={`/category/${category.slug}`} className="blog-tag-chip">
+                      {category.name}
+                    </Link>
+                  ))}
+                </div>
+              </nav>
             )}
             <div className="blog-post-share">
               <span className="blog-post-footer-label">Share</span>
@@ -271,21 +279,19 @@ export default async function BlogDetailPage({
         <aside className="blog-post-aside">
           <div className="blog-post-aside-sticky">
             <BlogEnquiryForm source={`${isCaseStudy ? "Case study" : "Blog"}: ${blog.title}`} />
-            <Link href={section.href} className="blog-back-link">
-              <span aria-hidden="true">←</span> {section.back}
-            </Link>
-            {categories.length > 0 && (
-              <nav className="blog-aside-categories" aria-label="Blog categories">
-                <span className="blog-post-footer-label">Categories</span>
+            {postCategory && (
+              <nav className="blog-aside-categories" aria-label="This blog's category">
+                <span className="blog-post-footer-label">Posted in</span>
                 <div className="blog-post-tag-list">
-                  {categories.map((category) => (
-                    <Link key={category.slug} href={`/category/${category.slug}`} className="blog-tag-chip">
-                      {category.name}
-                    </Link>
-                  ))}
+                  <Link href={`/category/${postCategory.slug}`} className="blog-tag-chip">
+                    {postCategory.name}
+                  </Link>
                 </div>
               </nav>
             )}
+            <Link href={section.href} className="blog-back-link">
+              <span aria-hidden="true">←</span> {section.back}
+            </Link>
           </div>
         </aside>
 

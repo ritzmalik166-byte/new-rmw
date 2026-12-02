@@ -5,7 +5,7 @@ import { getCaseStudies } from "@/lib/case-studies";
 const CATEGORIES_URL = `${BLOG_API_ORIGIN}/api/blog/categories`;
 const CATEGORY_POSTS_URL = `${BLOG_API_ORIGIN}/api/category`;
 
-export type Category = { name: string; slug: string };
+export type Category = { name: string; slug: string; id?: number };
 
 /* Matches the slugs the previous site used for /tags/[slug], so existing URLs keep working,
    but also drops curly quotes and stray edge punctuation ("radio advertising.") that would
@@ -184,7 +184,8 @@ export async function getCategories(): Promise<Category[]> {
     return payload.flatMap((item) => {
       const name = typeof item?.name === "string" ? item.name.trim() : "";
       const slug = categorySlug(name);
-      return name && slug ? [{ name, slug }] : [];
+      const id = Number(item?.id);
+      return name && slug ? [{ name, slug, ...(Number.isFinite(id) ? { id } : {}) }] : [];
     });
   } catch (error) {
     console.error("Unable to load blog categories:", error);
