@@ -26,9 +26,19 @@ const tagVariantKey = (slug: string) => slug.replace(/[^\p{L}\p{N}]/gu, "");
 /* Slugs containing URL delimiters cannot be served as a single path segment. */
 const isRoutableSlug = (slug: string) => slug.length > 0 && !/[/?#\\%]/.test(slug);
 
+/* Related tags share one group page that collects all of their posts. Checked in order,
+   so a tag matching both ("ai-creative-services") goes to the creative page. */
+const TAG_GROUPS: { slug: string; matches: (slug: string) => boolean }[] = [
+  { slug: "creative-services", matches: (slug) => slug.includes("creative") },
+  { slug: "ai-services", matches: (slug) => slug.split("-").includes("ai") },
+];
+
+const tagGroup = (slug: string) => TAG_GROUPS.find((group) => group.matches(slug));
+
 export function tagHref(keyword: string) {
   const slug = tagSlug(keyword);
-  return isRoutableSlug(slug) ? `/tags/${encodeURIComponent(slug)}` : null;
+  if (!isRoutableSlug(slug)) return null;
+  return `/tags/${encodeURIComponent(tagGroup(slug)?.slug ?? slug)}`;
 }
 
 export function slugToTitle(slug: string) {
@@ -146,6 +156,14 @@ export function canonicalTagSlug({ aliases, variants }: TagIndex, rawSlug: strin
 
 export async function resolveTag(rawSlug: string): Promise<{ slug: string; posts: Blog[] } | null> {
   const index = await getTagIndex();
+  const group = TAG_GROUPS.find(({ slug }) => slug === decodeSlug(rawSlug));
+  if (group) {
+    const posts = new Map<string, Blog>();
+    for (const [slug, tagged] of index.tags) {
+      if (tagGroup(slug) === group) for (const post of tagged) posts.set(post.slug.toLowerCase(), post);
+    }
+    return { slug: group.slug, posts: [...posts.values()] };
+  }
   const slug = canonicalTagSlug(index, rawSlug);
   return slug ? { slug, posts: index.tags.get(slug) ?? [] } : null;
 }

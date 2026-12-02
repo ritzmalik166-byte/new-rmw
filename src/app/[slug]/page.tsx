@@ -8,7 +8,7 @@ import { BlogEnquiryForm } from "@/components/blogs/BlogEnquiryForm";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { articleJsonLd, blogFaqJsonLd, breadcrumbJsonLd } from "@/lib/schema";
 import { SEO_ORIGIN } from "@/lib/seo";
-import { tagHref } from "@/lib/taxonomy";
+import { getCategories, tagHref } from "@/lib/taxonomy";
 import "@/styles/blogs/detail.css";
 
 export const revalidate = 60;
@@ -184,6 +184,7 @@ export default async function BlogDetailPage({
         .filter(Boolean),
     ),
   ];
+  const categories = isCaseStudy ? [] : await getCategories();
   const relatedPool: { slug: string; title: string; image: string | null; createdAt: string | null }[] =
     isCaseStudy ? await getCaseStudies() : allBlogs;
   const relatedBlogs = relatedPool.filter((b) => b.slug !== blog.slug).slice(0, 3);
@@ -273,6 +274,18 @@ export default async function BlogDetailPage({
             <Link href={section.href} className="blog-back-link">
               <span aria-hidden="true">←</span> {section.back}
             </Link>
+            {categories.length > 0 && (
+              <nav className="blog-aside-categories" aria-label="Blog categories">
+                <span className="blog-post-footer-label">Categories</span>
+                <div className="blog-post-tag-list">
+                  {categories.map((category) => (
+                    <Link key={category.slug} href={`/category/${category.slug}`} className="blog-tag-chip">
+                      {category.name}
+                    </Link>
+                  ))}
+                </div>
+              </nav>
+            )}
           </div>
         </aside>
 

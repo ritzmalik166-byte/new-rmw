@@ -527,6 +527,11 @@ a.blog-tag-chip:focus-visible {
   color: var(--hm-pink);
 }
 
+.blog-aside-categories {
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
 /* ---------- Related blogs ---------- */
 .blog-related {
   grid-area: related;
