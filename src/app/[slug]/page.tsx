@@ -60,6 +60,18 @@ function findBlog(blogs: Blog[], slug: string) {
   return blogs.find((blog) => blog.slug.toLowerCase() === wanted);
 }
 
+// Show "Updated on" only when the blog was edited after it was first posted
+// (ignores the few seconds between create and the first save).
+function isUpdatedAfterPost(createdAt: string | null, updatedAt: string | null) {
+  if (!updatedAt) return false;
+  const updated = Date.parse(updatedAt);
+  if (Number.isNaN(updated)) return false;
+  if (!createdAt) return true;
+  const created = Date.parse(createdAt);
+  if (Number.isNaN(created)) return true;
+  return updated - created > 60 * 1000;
+}
+
 function formatDate(date: string | null) {
   if (!date) return "Ritz Media World";
   return new Intl.DateTimeFormat("en-IN", {
@@ -227,8 +239,15 @@ export default async function BlogDetailPage({
 
           <p className="blog-post-meta">
             <span>
-              Posted on <time>{formatDate(blog.createdAt)}</time>
+              Posted on{" "}
+              <time dateTime={blog.createdAt ?? undefined}>{formatDate(blog.createdAt)}</time>
             </span>
+            {isUpdatedAfterPost(blog.createdAt, blog.updatedAt) ? (
+              <span>
+                {" · "}Updated on{" "}
+                <time dateTime={blog.updatedAt ?? undefined}>{formatDate(blog.updatedAt)}</time>
+              </span>
+            ) : null}
           </p>
 
           {blog.image ? (
