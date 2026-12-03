@@ -238,16 +238,17 @@ export default async function BlogDetailPage({
           <h1 className="blog-post-title">{blog.title}</h1>
 
           <p className="blog-post-meta">
-            <span>
-              Posted on{" "}
-              <time dateTime={blog.createdAt ?? undefined}>{formatDate(blog.createdAt)}</time>
-            </span>
             {isUpdatedAfterPost(blog.createdAt, blog.updatedAt) ? (
               <span>
-                {" · "}Updated on{" "}
+                Updated on{" "}
                 <time dateTime={blog.updatedAt ?? undefined}>{formatDate(blog.updatedAt)}</time>
               </span>
-            ) : null}
+            ) : (
+              <span>
+                Posted on{" "}
+                <time dateTime={blog.createdAt ?? undefined}>{formatDate(blog.createdAt)}</time>
+              </span>
+            )}
           </p>
 
           {blog.image ? (
