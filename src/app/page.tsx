@@ -19,9 +19,9 @@ import { site } from "@/lib/site";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Creative & Advertising Agency in Noida | Ritz Media World",
+  title: "Advertising & Digital Marketing Agency in Delhi NCR | Ritz Media World",
   description:
-    "Ritz Media World is a leading advertising and creative agency in Delhi NCR with 18 years of experience in brand strategy, creative campaigns, and marketing.",
+    "Ritz Media World is a leading advertising and digital marketing agency in Delhi NCR, offering SEO, PPC, branding, creative campaigns, social media and media solutions to grow your business.",
   keywords: AGENCY_KEYWORDS,
   path: "/",
   image: {
