@@ -57,6 +57,27 @@ const BLOCKED_SUB_SERVICES = new Set([
   "influencer-marketing-agency-in-india/creative-collaboration",
   "influencer-marketing-agency-in-india/campaign-integration",
   "influencer-marketing-agency-in-india/messaging-optimization",
+
+   // 3D Rendering
+  "3d-rendering/3d-exterior-rendering",
+  "3d-rendering/3d-interior-rendering",
+  "3d-rendering/aerial-township",
+  "3d-rendering/3d-floor-plan-rendering",
+  "3d-rendering/amenity-landscape-rendering",
+
+  // Web Designing and Development
+  "web-designing-and-development/custom-design-development",
+  "web-designing-and-development/e-commerce-web-designing",
+  "web-designing-and-development/landing-page-development-services",
+  "web-designing-and-development/wordpress-web-designing",
+
+  // Print Advertising
+  "print-advertising/advertisement-designing",
+  "print-advertising/ad-placements",
+  "print-advertising/copywriting",
+  "print-advertising/negotiating-rates",
+  "print-advertising/ad-size-optimization",
+  "print-advertising/advertisement-scheduling",
 ]);
 
 const isBlockedSubService = (slug: string, sub: string) =>
