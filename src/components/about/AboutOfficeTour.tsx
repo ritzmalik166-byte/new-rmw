@@ -42,7 +42,7 @@ export function AboutOfficeTour() {
         >
           <span className="about-office-tour-media">
             <video
-              src="/videos/office-tour.mp4"
+              src="https://otherassets.blob.core.windows.net/rmw/New%20Office%20Walkthrough%20Video_2.mp4"
               autoPlay
               muted
               loop
@@ -96,7 +96,7 @@ export function AboutOfficeTour() {
           <div className="about-office-tour-modal-frame">
             {isOpen ? (
               <video
-                src="/videos/office-tour.mp4"
+                src="https://otherassets.blob.core.windows.net/rmw/New%20Office%20Walkthrough%20Video_2.mp4"
                 controls
                 autoPlay
                 playsInline
