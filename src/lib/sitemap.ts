@@ -5,7 +5,7 @@ import { SEO_ORIGIN } from "@/lib/seo";
 import { getAllServices } from "@/lib/services-data";
 import { SITEMAP_EXCLUDED_CATEGORIES } from "@/lib/sitemap-exclusions";
 import { SITEMAP_LEGACY_TAGS } from "@/lib/sitemap-legacy-tags";
-import { SUB_SERVICES, subServiceHref } from "@/lib/sub-services-data";
+import { getActiveSubServices, subServiceHref } from "@/lib/sub-services-data";
 import { getCategories, getCategoryPosts } from "@/lib/taxonomy";
 
 export const SITEMAP_INDEX_FILES = [
@@ -79,7 +79,7 @@ export function getMainServicePaths() {
 }
 
 export function getServicePaths() {
-  return [...getMainServicePaths(), ...SUB_SERVICES.map(subServiceHref)];
+  return [...getMainServicePaths(), ...getActiveSubServices().map(subServiceHref)];
 }
 
 /* Blog posts and case studies share the root `/[slug]` route. */
@@ -109,7 +109,7 @@ export async function getPosts(): Promise<Post[]> {
 }
 
 export function getSubServiceImageEntries(): SitemapEntry[] {
-  return SUB_SERVICES.map((sub) => ({
+  return getActiveSubServices().map((sub) => ({
     path: subServiceHref(sub),
     priority: 0.6,
     images: sub.sections.map((section) => ({ url: `${SEO_ORIGIN}${section.image}`, title: section.title })),
