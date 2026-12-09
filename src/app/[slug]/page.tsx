@@ -8,6 +8,7 @@ import { BlogEnquiryForm } from "@/components/blogs/BlogEnquiryForm";
 import { BlogTags } from "@/components/blogs/BlogTags";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { articleJsonLd, blogFaqJsonLd, breadcrumbJsonLd } from "@/lib/schema";
+import { POST_TITLE_OVERRIDES } from "@/lib/post-seo";
 import { SEO_ORIGIN } from "@/lib/seo";
 import { getCategories, tagHref } from "@/lib/taxonomy";
 import "@/styles/blogs/detail.css";
@@ -35,7 +36,8 @@ export async function generateMetadata({
   const blog = (await getBlogPost(slug)) ?? findBlog(await getBlogsOrEmpty(), slug);
   if (!blog) return { title: "Blog Not Found | Ritz Media World" };
 
-  const title = blog.metaTitle || blog.title;
+  const originalTitle = blog.metaTitle || blog.title;
+  const title = POST_TITLE_OVERRIDES[blog.slug.toLowerCase()] ?? originalTitle;
   const url = `${SEO_ORIGIN}/${encodeURIComponent(blog.slug)}`;
 
   return {
@@ -47,7 +49,7 @@ export async function generateMetadata({
     authors: [{ name: "Ritz Media World" }],
     publisher: "Ritz Media World",
     openGraph: {
-      title,
+      title: originalTitle,
       description: blog.excerpt,
       url,
       images: blog.image ? [blog.image] : [],

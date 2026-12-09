@@ -299,7 +299,7 @@ export const PORTFOLIO_DETAILS: PortfolioDetail[] = [
     tone: "orange",
     cover: "/portfolio/cat-creative-design.png",
     seo: {
-      title: "Creative Design Agency in Noida | Portfolio | Ritz Media World",
+      title: "Creative Design Portfolio | Ritz Media World",
       description:
         "Explore Ritz Media World's creative design portfolio featuring branding, graphic design, print, OOH, social media and brochure designs that inspire.",
     },
@@ -473,7 +473,7 @@ export const PORTFOLIO_DETAILS: PortfolioDetail[] = [
     tone: "teal",
     cover: "/portfolio/cat-website-design.png",
     seo: {
-      title: "Web Design Portfolio | Creative Website Designs by Ritz Media World",
+      title: "Web Design Portfolio | Ritz Media World",
       description:
         "Explore our web design portfolio featuring creative, responsive, and user-friendly websites designed to help brands build a strong online presence.",
       keywords: [
