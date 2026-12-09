@@ -40,20 +40,21 @@ export async function generateMetadata({
     };
   }
 
-  const seo = SERVICE_SEO[service.slug] ?? {
-    title: `${service.name} | Ritz Media World`,
-    description: service.shortDescription,
-  };
+  const seo: { title: string; description: string; ogTitle?: string; keywords?: string[] } =
+    SERVICE_SEO[service.slug] ?? {
+      title: `${service.name} | Ritz Media World`,
+      description: service.shortDescription,
+    };
 
   return {
     ...pageMetadata({
       title: seo.title,
       description: seo.description,
-      keywords: SERVICE_KEYWORDS,
+      keywords: seo.keywords ?? SERVICE_KEYWORDS,
       path: `/services/${service.slug}`,
     }),
     openGraph: {
-      title: seo.title,
+      title: seo.ogTitle ?? seo.title,
       description: seo.description,
       images: [service.image],
     },

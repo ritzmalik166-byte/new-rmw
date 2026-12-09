@@ -8,12 +8,18 @@ export const revalidate = 3600;
 
 type TagPageProps = { params: Promise<{ slug: string }> };
 
+const TAG_TITLE_OVERRIDES: Record<string, string> = {
+  "best-real-estate-3d-rendering-services-in-gurgaon": "Best Real Estate 3D Rendering Services in Gurgaon",
+  "real-estate-3d-rendering-services-in-gurgaon": "Real Estate 3D Rendering Services in Gurgaon",
+  "branding-and-advertising-agencies-in-delhi": "Branding & Advertising Trends in Delhi",
+};
+
 export async function generateMetadata({ params }: TagPageProps): Promise<Metadata> {
   const tag = await resolveTag((await params).slug);
   if (!tag) return { title: { absolute: "Tag Not Found | Ritz Media World" } };
   const title = slugToTitle(tag.slug);
   return pageMetadata({
-    title: `${title} | Ritz Media World`,
+    title: TAG_TITLE_OVERRIDES[tag.slug] ?? `${title} | Ritz Media World`,
     description: `Articles and insights from Ritz Media World about ${title.toLowerCase()}.`,
     keywords: BLOG_KEYWORDS,
     path: `/tags/${encodeURIComponent(tag.slug)}`,

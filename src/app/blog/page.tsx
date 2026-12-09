@@ -9,7 +9,7 @@ import "@/styles/blogs/hero.css";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Insights & Marketing Trends | Ritz Media World Blog Delhi NCR",
+  title: "Marketing Insights & Industry Trends | Ritz Media World",
   description:
     "Explore expert blogs from Ritz Media World covering advertising trends, creative campaigns, brand strategy, and the future of digital marketing.",
   keywords: BLOG_KEYWORDS,

@@ -1,4 +1,4 @@
-export type ServiceSeo = { title: string; description: string };
+export type ServiceSeo = { title: string; description: string; ogTitle?: string; keywords?: string[] };
 
 export const SERVICE_SEO: Record<string, ServiceSeo> = {
   "digital-marketing": {
@@ -27,9 +27,23 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
       "Build your brand with SEO content, website copy, blogs, social media, email and content strategy designed to attract traffic, leads and long-term online growth.",
   },
   "web-designing-and-development": {
-    title: "Website Design & Development Company in India | Ritz Media World",
+    title: "Website Design & Development Company in India",
+    ogTitle: "Website Design & Development Company in India | Ritz Media World",
     description:
       "Looking for a website design & development company in India? Ritz Media World builds responsive, SEO-friendly, WordPress, and custom websites.",
+    keywords: [
+      "Website Development Company in India",
+      "Website Design Agency",
+      "Web Development Company in Noida",
+      "WordPress Website Development",
+      "Ecommerce Website Development",
+      "Custom Website Development",
+      "Responsive Website Design",
+      "SEO-Friendly Website Development",
+      "Landing Page Design Services",
+      "UI UX Design Services",
+      "Website Development Agency in Delhi NCR",
+    ],
   },
   "celebrity-endorsements": {
     title: "Ritz Media World | Celebrity Endorsement Agency India",
