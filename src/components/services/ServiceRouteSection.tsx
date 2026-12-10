@@ -93,7 +93,6 @@ export function ServiceRouteSection({ service, subServices = [] }: Props) {
           href: undefined as string | undefined,
         }));
   const layout = getServiceLayout(service, capabilities.length);
-  const capability = capabilities[active];
   const slugKey = capabilities.map((item) => item.slug ?? "").join("|");
 
   /* `#<sub-service-slug>` opens that stop on the board and brings the board into view. */
@@ -203,9 +202,10 @@ export function ServiceRouteSection({ service, subServices = [] }: Props) {
               lines={[
                 {
                   text:
-                    layout.planTitle === "AI Implementation and Automation"
+                    layout.planHeading ??
+                    (layout.planTitle === "AI Implementation and Automation"
                       ? layout.planTitle
-                      : `${layout.planTitle} One engine.`,
+                      : `${layout.planTitle} One engine.`),
                 },
               ]}
             />
@@ -232,41 +232,45 @@ export function ServiceRouteSection({ service, subServices = [] }: Props) {
                     role="tab"
                     className="sd-plan-tab"
                     aria-selected={index === active}
-                    aria-controls="sd-plan-panel"
+                    aria-controls={`sd-plan-panel-${index}`}
                     tabIndex={index === active ? 0 : -1}
                     onClick={() => select(index)}
                   >
                     <span className="sd-plan-tab-no">{pad(index + 1)}</span>
-                    <span className="sd-plan-tab-name">{item.title}</span>
+                    <h3 className="sd-plan-tab-name">{item.title}</h3>
                   </button>
                 ))}
               </div>
 
-              <div
-                id="sd-plan-panel"
-                role="tabpanel"
-                aria-labelledby={`sd-plan-tab-${active}`}
-                aria-live="polite"
-                className="sd-plan-panel"
-              >
-                <p className="sd-plan-panel-top">
-                  <span>
-                    Stop {pad(active + 1)} / {pad(capabilities.length)}
-                  </span>
-                  <span>{service.name}</span>
-                </p>
-                <h3>{capability.title}</h3>
-                <p className="sd-plan-panel-copy">{capability.copy}</p>
-                {capability.details?.length ? (
-                  <>
-                    <p className="sd-plan-panel-label">What we work on</p>
-                    <ul>
-                      {capability.details.map((detail) => (
-                        <li key={detail}>{detail}</li>
-                      ))}
-                    </ul>
-                  </>
-                ) : null}
+              <div className="sd-plan-panel" aria-live="polite">
+                {capabilities.map((item, index) => (
+                  <div
+                    key={item.title}
+                    id={`sd-plan-panel-${index}`}
+                    role="tabpanel"
+                    aria-labelledby={`sd-plan-tab-${index}`}
+                    hidden={index !== active}
+                  >
+                    <p className="sd-plan-panel-top">
+                      <span>
+                        Stop {pad(index + 1)} / {pad(capabilities.length)}
+                      </span>
+                      <span>{service.name}</span>
+                    </p>
+                    <h3>{item.title}</h3>
+                    <p className="sd-plan-panel-copy">{item.copy}</p>
+                    {item.details?.length ? (
+                      <>
+                        <p className="sd-plan-panel-label">What we work on</p>
+                        <ul>
+                          {item.details.map((detail) => (
+                            <li key={detail}>{detail}</li>
+                          ))}
+                        </ul>
+                      </>
+                    ) : null}
+                  </div>
+                ))}
                 <div className="sd-plan-panel-nav">
                   <button
                     type="button"

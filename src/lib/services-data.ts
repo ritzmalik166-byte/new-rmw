@@ -34,6 +34,9 @@ export interface ServiceLayoutCopy {
   processTitle?: string;
   faqTitle?: { lead: string; accent: string };
   planTitle?: string;
+  planHeading?: string;
+  proofTitle?: string;
+  proofHiddenHeading?: string;
   problemFlags?: ServicePoint[];
   planKicker?: string;
   planLede?: string;
@@ -43,6 +46,7 @@ export interface ServiceLayoutCopy {
   intentTape?: [string, string];
   wallKicker?: string;
   wallTitle?: string;
+  wallHiddenHeading?: string;
   wallLede?: string;
   hideProof?: boolean;
   /** Optional illustrated sign; an HTML sign is rendered when omitted. */
@@ -1103,7 +1107,8 @@ const ALL_SERVICES: ServiceDetail[] = [
     uppercaseName: "WEB DEVELOPMENT",
     engine: "Engine Two · Digital & Media",
     kicker: "KM 02 · Digital experiences that convert",
-    heroTitle: { lead: "Website Design & Development", accent: "that turns visitors into enquiries." },
+    heroTitle: { lead: "Website Design & Development", accent: "Company in India" },
+    problemHeading: "Websites Built to Turn Visitors into Enquiries",
     tagline:
       "Custom WordPress, eCommerce, and landing page websites that look sharp, load fast on every device, and are built to rank and convert.",
     heading: "Websites built to turn visitors into enquiries, not just look good",
@@ -1125,7 +1130,7 @@ const ALL_SERVICES: ServiceDetail[] = [
     ],
     capabilities: [
       {
-        title: "UI/UX Design",
+        title: "UI/UX Design Services",
         copy: "Interfaces people can use without thinking, on any device. We start with research, then wireframes and prototypes, so problems are fixed before the site is built.",
         details: [
           "User Research",
@@ -1138,7 +1143,7 @@ const ALL_SERVICES: ServiceDetail[] = [
         subService: "ui-ux-design",
       },
       {
-        title: "Custom Website Development",
+        title: "Custom Website Development Services",
         copy: "Scalable, secure websites built around what your business actually needs, with SEO-friendly structure and fast performance from the first line of code.",
         details: [
           "Corporate Websites",
@@ -1164,7 +1169,7 @@ const ALL_SERVICES: ServiceDetail[] = [
         subService: "wordpress-web-designing",
       },
       {
-        title: "eCommerce Website Development",
+        title: "eCommerce Website Design and Development",
         copy: "Online stores built to turn browsers into buyers, with simple navigation, strong product pages, and secure checkout.",
         details: [
           "WooCommerce Stores",
@@ -1177,7 +1182,7 @@ const ALL_SERVICES: ServiceDetail[] = [
         subService: "e-commerce-web-designing",
       },
       {
-        title: "Landing Page Design & Development",
+        title: "Landing Page Design and Development",
         copy: "High-converting landing pages built for your Google Ads, Meta Ads and email campaigns, so the traffic you pay for turns into leads.",
         details: [
           "Campaign Landing Pages",
@@ -1202,46 +1207,66 @@ const ALL_SERVICES: ServiceDetail[] = [
       {
         step: "01",
         km: "KM 01",
-        title: "Discovery & Site Planning",
+        title: "Discovery and Website Planning",
         copy: "We map your goals, audience, and the pages your website needs, so every visitor has a clear path to enquire.",
       },
       {
         step: "02",
         km: "KM 02",
-        title: "UI/UX Design & Prototypes",
+        title: "UI/UX Design and Prototyping",
         copy: "We design clean, on-brand layouts and share clickable prototypes before development begins.",
       },
       {
         step: "03",
         km: "KM 03",
-        title: "Website Development",
+        title: "Website Development and Integration",
         copy: "Our developers build a fast, secure, and mobile-friendly website with an SEO-friendly structure from the start.",
       },
       {
         step: "04",
         km: "KM 04",
-        title: "Testing, Launch & Support",
+        title: "Website Testing, Launch and Support",
         copy: "We test across browsers and devices, check speed and Core Web Vitals, launch the site, and keep it maintained.",
       },
     ],
     whyUs: [
       {
-        title: "Built by marketers, not just developers",
+        title: "Built by Marketers, Not Just Developers",
         copy: "Every heading, button and form on your website has a job to do, because we build from the perspective of winning enquiries, not just writing code.",
       },
       {
-        title: "The right platform for your business",
+        title: "Choosing the Right Website Platform for Your Business",
         copy: "From WordPress and Shopify to fully custom builds, we choose the platform that fits your goals, budget, and team.",
       },
       {
-        title: "Landing pages and ads built together",
+        title: "Landing Pages and Advertising Campaigns That Work Together",
         copy: "Because the same team builds your landing pages and runs your Google and Meta ads, the message stays consistent from click to enquiry.",
       },
     ],
     layout: {
+      problemFlags: [
+        {
+          title: "Websites That Generate Leads and Business Enquiries",
+          copy: "A generic site gets scrolled past without action. Clear messaging, trust signals, and conversion-focused layouts turn visitors into qualified enquiries.",
+        },
+        {
+          title: "Website Design Focused on User Experience",
+          copy: "Confusing navigation or cluttered mobile screens cost you potential buyers before they ever reach your contact form. Intuitive UX keeps visitors moving forward.",
+        },
+        {
+          title: "Performance-Driven Website Development",
+          copy: "Slow pages and fragile builds waste paid clicks and hurt search rankings. Clean, fast, SEO-friendly code supports both visibility and conversions.",
+        },
+      ],
       planKicker: "Website design & development services",
+      planHeading: "Our Website Design and Development Services",
+      wallTitle: "Our Website Design and Development Portfolio",
+      wallHiddenHeading: "Website Design Projects That Deliver Results",
       wallLede: "Websites and launch results from brands that trusted us with their name.",
-      intentTitle: { lead: "Websites that work", accent: "as hard as your ads." },
+      processTitle: "Our Website Design and Development Process",
+      intentTitle: { lead: "Website Design and Development", accent: "That Supports Your Marketing" },
+      proofTitle: "Website Design and Development Results",
+      proofHiddenHeading: "Real Projects and Measurable Business Outcomes",
       faqs: [
         {
           question: "What do your website design and development services include?",
