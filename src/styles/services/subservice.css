@@ -418,6 +418,11 @@
   font-weight: 700;
 }
 
+.sd-plan-tab-name {
+  margin: 0;
+  font: inherit;
+}
+
 .sd-plan-tab svg {
   width: 13px;
   height: 13px;

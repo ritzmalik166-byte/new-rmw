@@ -60,7 +60,10 @@ export function getServiceLayout(service: ServiceDetail, parts = service.capabil
     planKicker:
       layout.planKicker ?? (/\bservices$/i.test(service.name) ? service.name : `${service.name} services`),
     planTitle: layout.planTitle ?? `${NUMBER_WORDS[parts] ?? parts} parts.`,
+    planHeading: layout.planHeading,
     processTitle: layout.processTitle ?? "Four stops on the route.",
+    proofTitle: layout.proofTitle ?? "Proof on the tailgate.",
+    proofHiddenHeading: layout.proofHiddenHeading,
     faqTitle: layout.faqTitle ?? { lead: "Questions at the", accent: "dhaba." },
     planLede:
       layout.planLede ??
@@ -71,6 +74,7 @@ export function getServiceLayout(service: ServiceDetail, parts = service.capabil
     intentTape: layout.intentTape ?? (["Ideas that travel", "Horn ओके please"] as [string, string]),
     wallKicker: layout.wallKicker ?? `Off the ${service.name} desk`,
     wallTitle: layout.wallTitle ?? "Work that went live.",
+    wallHiddenHeading: layout.wallHiddenHeading,
     hideProof: layout.hideProof ?? false,
     wallLede:
       layout.wallLede ?? "Campaigns, creatives and live dashboards from brands that trusted us with their name.",

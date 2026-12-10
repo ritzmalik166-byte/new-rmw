@@ -47,7 +47,7 @@ function ServiceCreatives({ service }: { service: ServiceDetail }) {
   const { reduced } = useMotion();
   useHomeReveal(rootRef);
   const { wall } = getServiceCreatives(service.slug);
-  const { wallKicker, wallTitle, wallLede } = getServiceLayout(service);
+  const { wallKicker, wallTitle, wallHiddenHeading, wallLede } = getServiceLayout(service);
   const portfolioHref =
   service.slug === "digital-marketing"
     ? "/case-study#download-outlooks"
@@ -127,6 +127,7 @@ function ServiceCreatives({ service }: { service: ServiceDetail }) {
               <span>{wallKicker}</span>
             </p>
             <HmTitle id="sd-wall-title" lines={[{ text: wallTitle }]} />
+            {wallHiddenHeading ? <h3 className="sr-only">{wallHiddenHeading}</h3> : null}
             <p data-hm-fade className="hm-lede">
               {wallLede}
             </p>
@@ -312,6 +313,7 @@ function ServiceWhy({
 function ServiceProof({ service, relatedServices }: ServiceLowerSectionsProps) {
   const rootRef = useRef<HTMLElement>(null);
   useHomeReveal(rootRef);
+  const { proofTitle, proofHiddenHeading } = getServiceLayout(service);
 
   return (
     <section ref={rootRef} id="stats" className="hm sd-proof" aria-labelledby="sd-proof-title">
@@ -322,7 +324,8 @@ function ServiceProof({ service, relatedServices }: ServiceLowerSectionsProps) {
               <span className="hm-pill">KM 06</span>
               <span>Results</span>
             </p>
-            <HmTitle id="sd-proof-title" lines={[{ text: "Proof on the tailgate." }]} />
+            <HmTitle id="sd-proof-title" lines={[{ text: proofTitle }]} />
+            {proofHiddenHeading ? <h3 className="sr-only">{proofHiddenHeading}</h3> : null}
           </div>
           <a data-hm-fade href="/contact.html" target="_blank" rel="noopener noreferrer" className="hm-btn is-ink">
             Discuss your numbers <span aria-hidden>→</span>
