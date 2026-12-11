@@ -257,7 +257,7 @@ export function ServiceRouteSection({ service, subServices = [] }: Props) {
                       </span>
                       <span>{service.name}</span>
                     </p>
-                    <h3>{item.title}</h3>
+                    <p className="sd-plan-panel-title">{item.title}</p>
                     <p className="sd-plan-panel-copy">{item.copy}</p>
                     {item.details?.length ? (
                       <>
