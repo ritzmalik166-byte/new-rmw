@@ -28,13 +28,35 @@ import "@/styles/services/explore.css";
 import "@/styles/services/responsive.css";
 import { SHOW_AI_SERVICES } from "@/lib/feature-flags";
 
-export const metadata: Metadata = pageMetadata({
+const baseMetadata = pageMetadata({
   title: "Advertising & Digital Services | Ritz Media World Delhi-NCR",
   description:
-    "Explore Ritz Media World’s full-service solutions in creative, digital, print, radio, and 3D rendering, designed to grow your brand and drive real results.",
+    "Explore Ritz Media World's full-service solutions in creative, digital, print, radio, and 3D rendering, designed to grow your brand and drive real results.",
   keywords: SERVICE_KEYWORDS,
   path: "/services",
+  image: {
+    url: "/logo.png",
+    width: 380,
+    height: 480,
+    alt: "Ritz Media World services: creative, digital, print, radio and 3D rendering",
+  },
 });
+
+export const metadata: Metadata = {
+  ...baseMetadata,
+  twitter: {
+    ...baseMetadata.twitter,
+    creator: "@ritzmediaworld",
+    description:
+      "Full-service creative, digital, print, radio, and 3D rendering solutions to grow your brand and drive real results.",
+    images: [
+      {
+        url: "/logo.png",
+        alt: "Ritz Media World services: creative, digital, print, radio and 3D rendering",
+      },
+    ],
+  },
+};
 
 export default function ServicesPage() {
   /* A single root element: ServicesWebPrint pins its previous sibling into a
