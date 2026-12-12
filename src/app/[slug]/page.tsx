@@ -113,12 +113,67 @@ function removeDuplicateTitleHeading(html: string, titles: (string | null | unde
   return html.slice(0, match.index) + html.slice(match.index + match[0].length);
 }
 
+function escapeAttr(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function imageNameFromSrc(src: string) {
+  if (!src || /^data:/i.test(src)) return "";
+  const cleaned = src.split(/[?#]/)[0].replace(/\/+$/, "");
+  const segment = cleaned.split("/").pop() ?? "";
+  try {
+    return decodeURIComponent(segment).trim();
+  } catch {
+    return segment.trim();
+  }
+}
+
+function readAttr(tag: string, name: "src" | "alt" | "title") {
+  const match = new RegExp(`(?:^|\\s)(${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'=<>\`]+)))`, "i").exec(tag);
+  if (!match) return null;
+  return { raw: match[1], value: (match[2] ?? match[3] ?? match[4] ?? "").trim() };
+}
+
+function ensureImageAltAndTitle(tag: string) {
+  const src = readAttr(tag, "src")?.value ?? "";
+  const fallbackName = imageNameFromSrc(src);
+  if (!fallbackName) return tag;
+
+  const altAttr = readAttr(tag, "alt");
+  const titleAttr = readAttr(tag, "title");
+  const existingAlt = altAttr?.value ?? "";
+  const existingTitle = titleAttr?.value ?? "";
+
+  const resolvedAlt = existingAlt || fallbackName;
+  const resolvedTitle = existingTitle || resolvedAlt;
+
+  let next = tag;
+  if (!existingAlt) {
+    const attr = `alt="${escapeAttr(resolvedAlt)}"`;
+    next = altAttr
+      ? next.replace(altAttr.raw, attr)
+      : next.replace(/(\s*\/?>)$/, ` ${attr}$1`);
+  }
+  if (!existingTitle) {
+    const attr = `title="${escapeAttr(resolvedTitle)}"`;
+    next = titleAttr
+      ? next.replace(titleAttr.raw, attr)
+      : next.replace(/(\s*\/?>)$/, ` ${attr}$1`);
+  }
+  return next;
+}
+
 /** Normalises content pasted from Google Docs: scrollable tables, and "•   text"
  *  paragraphs (manual bullets padded with spaces) rendered as real bullet points. */
 function prepareContent(html: string) {
   const normalized = html
     // The page already renders the post title as its only <h1>; demote any in the body.
     .replace(/<(\/?)h1\b/gi, "<$1h2")
+    .replace(/<img\b[^>]*>/gi, ensureImageAltAndTitle)
     .replace(/<table\b/gi, '<div class="blog-table-wrap"><table')
     .replace(/<\/table>/gi, "</table></div>")
     .replace(/<p\b([^>]*)>\s*(?:•|&bull;|●|▪)(?:\s|&nbsp;|&#160;)*/gi, "<p data-blog-bullet$1>")

@@ -27,6 +27,7 @@ export function BlogImage({
         <Image
           src={src}
           alt={alt}
+          title={alt}
           width={1280}
           height={720}
           sizes={sizes}
