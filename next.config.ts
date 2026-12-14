@@ -28,6 +28,7 @@ const nextConfig: NextConfig = {
       { source: "/about", destination: "/about.html", permanent: true },
       { source: "/contact", destination: "/contact.html", permanent: true },
       { source: "/work", destination: "/portfolio", permanent: true },
+      { source: "/tags", destination: "/", permanent: true },
       { source: "/services/seo", destination: "/services/digital-marketing", permanent: true },
       { source: "/component/influencer-marketing", destination: "/portfolio/influencer-marketing-videos", permanent: true },
       ...[
@@ -70,6 +71,23 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          {
+            key: "X-Frame-Options",
+            value: "SAMEORIGIN",
+          },
+          {
+            key: "X-Content-Type-Options",
+            value: "nosniff",
+          },
+        ],
+      },
+    ];
+  }
 };
 
 export default nextConfig;
