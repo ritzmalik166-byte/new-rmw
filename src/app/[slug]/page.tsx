@@ -155,12 +155,21 @@ function ensureImageAltAndTitle(tag: string) {
   return next;
 }
 
+/** Promotes any <h3> that appears before the body's first <h2> so posts never skip from <h1> to <h3>. */
+function promoteLeadingH3s(html: string) {
+  const firstH2 = /<h2\b/i.exec(html)?.index ?? html.length;
+  const before = html.slice(0, firstH2).replace(/<(\/?)h3\b/gi, "<$1h2");
+  return before + html.slice(firstH2);
+}
+
 /** Normalises content pasted from Google Docs: scrollable tables, and "•   text"
  *  paragraphs (manual bullets padded with spaces) rendered as real bullet points. */
 function prepareContent(html: string) {
-  const normalized = html
-    // The page already renders the post title as its only <h1>; demote any in the body.
-    .replace(/<(\/?)h1\b/gi, "<$1h2")
+  const normalized = promoteLeadingH3s(
+    html
+      // The page already renders the post title as its only <h1>; demote any in the body.
+      .replace(/<(\/?)h1\b/gi, "<$1h2"),
+  )
     .replace(/<img\b[^>]*>/gi, ensureImageAltAndTitle)
     .replace(/<table\b/gi, '<div class="blog-table-wrap"><table')
     .replace(/<\/table>/gi, "</table></div>")
