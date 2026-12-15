@@ -318,7 +318,7 @@ export function ContactForm() {
       <div className="ct-slip-body" inert={Boolean(sentName)}>
         <header className="ct-slip-head">
           <div>
-            <p className="ct-slip-brand">Ritz Media World Roadways</p>
+            <h2 className="ct-slip-brand">Ritz Media World Roadways</h2>
             <p className="ct-slip-sub">Booking slip · Inquiry</p>
           </div>
           <p className="ct-slip-note">

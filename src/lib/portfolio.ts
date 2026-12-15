@@ -1,5 +1,17 @@
 export type PortfolioTone = "pink" | "teal" | "orange" | "blue" | "red" | "yellow";
 
+export const PORTFOLIO_HIGHLIGHT_STORAGE_KEY = "rmw:portfolio-highlight";
+
+export const PORTFOLIO_HIGHLIGHT_VALUES = new Set([
+  "radio-ads",
+  "celebrity-spotlight",
+  "creative-trio",
+  "creative-design",
+  "website-design",
+  "walk-through-videos",
+  "influencer-marketing",
+]);
+
 export interface PortfolioCategory {
   id: string;
   title: string;

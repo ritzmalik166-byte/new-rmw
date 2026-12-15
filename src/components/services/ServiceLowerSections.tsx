@@ -6,6 +6,7 @@ import { HmArrow, HmTitle, useHomeReveal } from "@/components/homepage/shared";
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import { useMotion } from "@/components/providers/MotionProvider";
 import { cn } from "@/lib/cn";
+import { PORTFOLIO_HIGHLIGHT_STORAGE_KEY } from "@/lib/portfolio";
 import { getServiceCreatives } from "@/lib/service-creatives";
 import { SERVICE_ICONS } from "@/lib/service-icons";
 import { getServiceLayout } from "@/lib/service-layout";
@@ -13,6 +14,16 @@ import type { ServiceDetail } from "@/lib/services-data";
 
 const PROCESS_LABELS = ["Inspect", "Plan the route", "Drive in sprints", "Service stop"];
 const WALL_TILTS = [-2.5, 1.8, -1.2, 2.4];
+
+const PORTFOLIO_HIGHLIGHT_BY_SERVICE: Record<string, string> = {
+  "print-advertising": "creative-design",
+  "radio-advertising": "radio-ads",
+  "celebrity-endorsements": "celebrity-spotlight",
+  "creative-services": "creative-trio",
+  "web-designing-and-development": "website-design",
+  "3d-rendering": "walk-through-videos",
+  "influencer-marketing-agency-in-india": "influencer-marketing",
+};
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
@@ -49,23 +60,8 @@ function ServiceCreatives({ service }: { service: ServiceDetail }) {
   const { wall } = getServiceCreatives(service.slug);
   const { wallKicker, wallTitle, wallHiddenHeading, wallLede } = getServiceLayout(service);
   const portfolioHref =
-  service.slug === "digital-marketing"
-    ? "/case-study#download-outlooks"
-    : service.slug === "print-advertising"
-      ? "/portfolio?highlight=creative-design"
-    : service.slug === "radio-advertising"
-      ? "/portfolio?highlight=radio-ads"
-      : service.slug === "celebrity-endorsements"
-        ? "/portfolio?highlight=celebrity-spotlight"
-        : service.slug === "creative-services"
-          ? "/portfolio?highlight=creative-trio"
-        : service.slug === "web-designing-and-development"
-          ? "/portfolio?highlight=website-design"
-        : service.slug === "3d-rendering"
-          ? "/portfolio?highlight=walk-through-videos"
-        : service.slug === "influencer-marketing-agency-in-india"
-          ? "/portfolio?highlight=influencer-marketing"
-        : "/portfolio";
+    service.slug === "digital-marketing" ? "/case-study#download-outlooks" : "/portfolio";
+  const portfolioHighlight = PORTFOLIO_HIGHLIGHT_BY_SERVICE[service.slug];
 
   const syncSlide = useCallback(() => {
     const grid = gridRef.current;
@@ -133,7 +129,17 @@ function ServiceCreatives({ service }: { service: ServiceDetail }) {
             </p>
           </div>
           {service.slug !== "ai-services" && (
-            <TransitionLink data-hm-fade href={portfolioHref} className="hm-link">
+            <TransitionLink
+              data-hm-fade
+              href={portfolioHref}
+              className="hm-link"
+              onClick={() => {
+                if (!portfolioHighlight) return;
+                try {
+                  window.sessionStorage.setItem(PORTFOLIO_HIGHLIGHT_STORAGE_KEY, portfolioHighlight);
+                } catch {}
+              }}
+            >
               Explore our work
             </TransitionLink>
           )}

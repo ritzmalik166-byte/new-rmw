@@ -7,7 +7,12 @@ import { HmArrow, HmStamp, HmTitle, useHomeReveal } from "@/components/homepage/
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import { useMotion } from "@/components/providers/MotionProvider";
 import { gsap, registerGsap } from "@/lib/gsap";
-import { PORTFOLIO_CATEGORIES, PORTFOLIO_HERO } from "@/lib/portfolio";
+import {
+  PORTFOLIO_CATEGORIES,
+  PORTFOLIO_HERO,
+  PORTFOLIO_HIGHLIGHT_STORAGE_KEY,
+  PORTFOLIO_HIGHLIGHT_VALUES,
+} from "@/lib/portfolio";
 
 registerGsap();
 
@@ -17,16 +22,16 @@ export function PortfolioHero() {
   useHomeReveal(rootRef, "top 90%");
 
   useEffect(() => {
-    const value = new URLSearchParams(window.location.search).get("highlight");
-    if (
-      value !== "radio-ads" &&
-      value !== "celebrity-spotlight" &&
-      value !== "creative-trio" &&
-      value !== "creative-design" &&
-      value !== "website-design" &&
-      value !== "walk-through-videos" &&
-      value !== "influencer-marketing"
-    ) return;
+    const queryValue = new URLSearchParams(window.location.search).get("highlight");
+    let storedValue: string | null = null;
+    if (!queryValue) {
+      try {
+        storedValue = window.sessionStorage.getItem(PORTFOLIO_HIGHLIGHT_STORAGE_KEY);
+      } catch {}
+    }
+
+    const value = queryValue ?? storedValue;
+    if (!value || !PORTFOLIO_HIGHLIGHT_VALUES.has(value)) return;
 
     let attempts = 0;
     let timer: number | undefined;
@@ -43,7 +48,14 @@ export function PortfolioHero() {
         void (target as HTMLElement).offsetWidth;
         target.classList.add("is-pulsing");
       });
-      window.history.replaceState(null, "", window.location.pathname);
+      if (storedValue) {
+        try {
+          window.sessionStorage.removeItem(PORTFOLIO_HIGHLIGHT_STORAGE_KEY);
+        } catch {}
+      }
+      if (queryValue) {
+        window.history.replaceState(null, "", window.location.pathname);
+      }
     };
 
     highlight();
