@@ -512,6 +512,7 @@ export const site = {
     blurb:
       "Ritz Media World is a creative, branding, digital, and media agency, founded in 2008 and based in Noida.",
     address: "7th Floor, Tower A2, Corporate Park, Sector 142, Noida 201305, Uttar Pradesh, India",
+    mapQuery: "Ritz Media World, Corporate Park, Tower A2, Sector 142, Noida 201305",
     email: "info@ritzmediaworld.com",
     phones: ["+91 7290002168", "+91 9220516777"],
     company: [

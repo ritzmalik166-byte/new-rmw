@@ -21,7 +21,6 @@ registerGsap();
 gsap.registerPlugin(useGSAP);
 
 const TRUCK_GAP = 8;
-const MAP_QUERY = "Ritz Media World, Corporate Park, Tower A2, Sector 142, Noida 201305";
 
 export function Footer() {
   const data = site.footer;
@@ -182,7 +181,7 @@ export function Footer() {
             <TypeEmail email={data.email} />
           </ContactCard>
           <ContactCard tone="#4ec3ea" icon={<MapPinGlyph />} hindi="Chai pe aao" label="Visit us">
-            <MapPeek address={data.address} query={MAP_QUERY} />
+            <MapPeek address={data.address} query={data.mapQuery} />
           </ContactCard>
         </div>
 

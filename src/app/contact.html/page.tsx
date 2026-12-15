@@ -22,7 +22,7 @@ const ROUTE = [
 ] as const;
 
 export default function ContactPage() {
-  const { address, email, phones } = site.footer;
+  const { address, mapQuery, email, phones } = site.footer;
 
   return (
     <section className="ct" aria-labelledby="ct-title">
@@ -65,7 +65,7 @@ export default function ContactPage() {
                 </span>
                 <span>
                   <span className="ct-dispatch-label">Visit · hover for map</span>
-                  <AddressMap address={address} name={site.fullName} />
+                  <AddressMap address={address} name={site.fullName} query={mapQuery} />
                 </span>
               </li>
               <li>

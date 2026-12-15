@@ -6,17 +6,18 @@ import { cn } from "@/lib/cn";
 type AddressMapProps = {
   address: string;
   name: string;
+  query?: string;
 };
 
 const CLOSE_DELAY_MS = 180;
 
-export function AddressMap({ address, name }: AddressMapProps) {
+export function AddressMap({ address, name, query: rawQuery }: AddressMapProps) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const closeTimer = useRef<number | undefined>(undefined);
 
-  const query = encodeURIComponent(address);
+  const query = encodeURIComponent(rawQuery ?? address);
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${query}`;
   const embedUrl = `https://www.google.com/maps?q=${query}&z=16&output=embed`;
 
