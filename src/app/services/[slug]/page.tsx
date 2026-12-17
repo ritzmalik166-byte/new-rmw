@@ -40,11 +40,13 @@ export async function generateMetadata({
     };
   }
 
-  const seo: { title: string; description: string; ogTitle?: string; keywords?: string[] } =
+  const seo: { title: string; description: string; image?: string; ogTitle?: string; keywords?: string[] } =
     SERVICE_SEO[service.slug] ?? {
       title: `${service.name} | Ritz Media World`,
       description: service.shortDescription,
     };
+  const socialTitle = seo.ogTitle ?? seo.title;
+  const socialImage = seo.image ?? service.image;
 
   return {
     ...pageMetadata({
@@ -54,9 +56,15 @@ export async function generateMetadata({
       path: `/services/${service.slug}`,
     }),
     openGraph: {
-      title: seo.ogTitle ?? seo.title,
+      title: socialTitle,
       description: seo.description,
-      images: [service.image],
+      images: [socialImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: socialTitle,
+      description: seo.description,
+      images: [socialImage],
     },
   };
 }

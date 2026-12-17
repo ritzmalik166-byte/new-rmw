@@ -1,5 +1,69 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV === "development";
+
+// Audit-backed Report-Only CSP applied centrally via `/:path*`.
+// Switch the header key to "Content-Security-Policy" once browser reports confirm zero regressions.
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  [
+    "script-src",
+    "'self'",
+    "'unsafe-inline'",
+    ...(isDev ? ["'unsafe-eval'"] : []),
+    "https://www.googletagmanager.com",
+    "https://www.google-analytics.com",
+    "https://analytics-api.ritzmediaworld.com",
+  ].join(" "),
+  "style-src 'self' 'unsafe-inline'",
+  [
+    "img-src",
+    "'self'",
+    "blob:",
+    "data:",
+    "https://ritzmediaworld.com",
+    "https://www.ritzmediaworld.com",
+    "https://rmw.ritzmediaworld.in",
+    "https://images.unsplash.com",
+    "https://otherassets.blob.core.windows.net",
+    "https://contenaissance.blob.core.windows.net",
+    "https://www.googletagmanager.com",
+    "https://www.google-analytics.com",
+    "https://*.google-analytics.com",
+  ].join(" "),
+  "font-src 'self' data:",
+  [
+    "media-src",
+    "'self'",
+    "blob:",
+    "https://otherassets.blob.core.windows.net",
+    "https://contenaissance.blob.core.windows.net",
+  ].join(" "),
+  [
+    "connect-src",
+    "'self'",
+    "https://analytics-api.ritzmediaworld.com",
+    "https://www.googletagmanager.com",
+    "https://www.google-analytics.com",
+    "https://*.google-analytics.com",
+    "https://analytics.google.com",
+    "https://*.analytics.google.com",
+  ].join(" "),
+  [
+    "frame-src",
+    "'self'",
+    "https://www.youtube-nocookie.com",
+    "https://www.youtube.com",
+    "https://www.google.com",
+    "https://maps.google.com",
+  ].join(" "),
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join("; ");
+
 const nextConfig: NextConfig = {
   // Render title/robots/canonical in <head> for every user agent, not just known bots,
   // so SEO crawlers (Screaming Frog, Sitebulb, etc.) don't flag them as outside <head>.
@@ -83,6 +147,14 @@ const nextConfig: NextConfig = {
           {
             key: "X-Content-Type-Options",
             value: "nosniff",
+          },
+          {
+            key: "Referrer-Policy",
+            value: "strict-origin-when-cross-origin",
+          },
+          {
+            key: "Content-Security-Policy-Report-Only",
+            value: contentSecurityPolicy,
           },
         ],
       },
