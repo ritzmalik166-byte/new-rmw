@@ -17,7 +17,16 @@ export default function RadioAdvertisingVideosPage() {
       accent="that stay with you."
       lede="A collection of radio advertising work from Ritz Media World, built to sound clear, memorable, and unmistakably on-brand."
       playlistId="PLF2LkcQMvAI8JKNM1iRu6eFIbqQvwklUt"
-      videoCount={8}
+      videoNames={[
+        "Trident Parktown",
+        "Bhumika Group",
+        "Fairfox EON",
+        "Fairfox EON",
+        "Fairfox EON",
+        "Fairfox EON",
+        "Fairfox EON",
+        "ACE Group",
+      ]}
     />
   );
 }
