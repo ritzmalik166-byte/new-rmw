@@ -3,6 +3,7 @@ export const SERVICE_ICONS: Partial<Record<string, string>> = {
   "digital-marketing": "/services/icons/digital-marketing.png",
   "creative-services": "/services/icons/creative-services.png",
   "print-advertising": "/services/icons/print-advertising.png",
+  "news-paper": "/services/icons/print-advertising.png",
   "radio-advertising": "/services/icons/radio-advertising.png",
   "content-marketing": "/services/icons/content-marketing.png",
   "web-designing-and-development": "/services/icons/web-development.png",

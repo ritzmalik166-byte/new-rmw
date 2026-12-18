@@ -41,6 +41,7 @@ const PROBLEM_KICKERS: Record<string, string> = {
   "content-marketing": "why content marketing works",
   "web-designing-and-development": "why your website matters",
   "print-advertising": "why print still works",
+  "news-paper": "why print still works",
   "radio-advertising": "why radio still works",
   "celebrity-endorsements": "why celebrity endorsements work",
   "influencer-marketing-agency-in-india": "why influencer marketing works",

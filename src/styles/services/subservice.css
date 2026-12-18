@@ -1522,11 +1522,11 @@
 
 /* Keep the print service heading balanced across two lines. */
 @media (min-width: 641px) {
-  .sd-why[data-service="print-advertising"] .hm-title {
+  .sd-why:is([data-service="print-advertising"], [data-service="news-paper"]) .hm-title {
     font-size: clamp(32px, 3.5vw, 56px);
   }
 
-  .sd-why[data-service="print-advertising"] .hm-line {
+  .sd-why:is([data-service="print-advertising"], [data-service="news-paper"]) .hm-line {
     white-space: nowrap;
   }
 }

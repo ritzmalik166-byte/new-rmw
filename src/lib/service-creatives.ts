@@ -249,6 +249,23 @@ const PRESENTER_REELS: ServiceCreative[] = [
   },
 ];
 
+const PRINT_ADVERTISING_CREATIVES: ServiceCreativeSet = {
+  badge: ["Front", "page"],
+  scene: {
+    src: "/about/mile/print-veridia.jpg",
+    alt: "Veridia newspaper ads in The Times of India laid out on a dark blue table",
+    medium: "Print",
+    caption: "Ink that stays on the table.",
+  },
+  poster: WORK.renoxLegacy,
+  wall: [
+    { ...WORK.renoxLegacy, medium: "The Times of India" },
+    { ...WORK.lauroraSaharanpur, medium: "The Times of India" },
+    { ...WORK.ghdGoa, medium: "Hindustan Times" },
+    { ...WORK.gulshanChess, medium: "HT City" },
+  ],
+};
+
 export const SERVICE_CREATIVES: Record<string, ServiceCreativeSet> = {
   "digital-marketing": {
     badge: ["Live", "campaign"],
@@ -262,22 +279,8 @@ export const SERVICE_CREATIVES: Record<string, ServiceCreativeSet> = {
     poster: WORK.vvipDistinctive,
     wall: [WORK.vvipTradition, WORK.renoxThrive, WORK.forestwalk, WORK.skyMansion],
   },
-  "print-advertising": {
-    badge: ["Front", "page"],
-    scene: {
-      src: "/about/mile/print-veridia.jpg",
-      alt: "Veridia newspaper ads in The Times of India laid out on a dark blue table",
-      medium: "Print",
-      caption: "Ink that stays on the table.",
-    },
-    poster: WORK.renoxLegacy,
-    wall: [
-      { ...WORK.renoxLegacy, medium: "The Times of India" },
-      { ...WORK.lauroraSaharanpur, medium: "The Times of India" },
-      { ...WORK.ghdGoa, medium: "Hindustan Times" },
-      { ...WORK.gulshanChess, medium: "HT City" },
-    ],
-  },
+  "print-advertising": PRINT_ADVERTISING_CREATIVES,
+  "news-paper": PRINT_ADVERTISING_CREATIVES,
   "radio-advertising": {
     badge: ["On", "air"],
     scene: {

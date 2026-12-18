@@ -113,6 +113,212 @@ const DIGITAL_WHY_US: ServicePoint[] = [
   },
 ];
 
+const PRINT_ADVERTISING_SERVICE: ServiceDetail = {
+    id: "print",
+    slug: "print-advertising",
+    name: "Print Advertising",
+    uppercaseName: "PRINT ADVERTISING",
+    engine: "Engine Two · Digital & Media",
+    kicker: "KM 06 · Ink that stops a reader",
+    heroTitle: { lead: "Print Advertising Agency", accent: "for ads people actually read." },
+    tagline:
+      "Newspaper and magazine ads that are designed to be noticed, placed where your audience reads, and booked at the right price.",
+    heading: "Print advertising that still stops a reader in their tracks",
+    problemHeading: "Newspaper ads that people still notice and trust",
+    shortDescription:
+      "National daily front-pages, high-visibility highway hoardings, airport media, and prestige magazine spreads.",
+    definitionText:
+      "Print advertising means placing ads in newspapers, magazines, and other printed publications to reach readers in specific cities, languages, and audience groups.",
+    fullOverview:
+      "In a world of endless scrolling, a newspaper ad still carries trust and staying power. As a member of the Indian Newspaper Society, Ritz Media World plans, designs, and books print advertising across leading publications such as The Times of India, Hindustan Times, and Dainik Jagran, as well as regional newspapers and magazines across India.",
+    image:
+      "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1400&q=80",
+    accentColor: "#1e3a8a",
+    tags: ["Newspaper Ads", "OOH Hoardings", "Magazines", "Transit Media", "Airport Ads", "Media Buying"],
+    stats: [
+      { value: "10,000+", label: "Print & Outdoor Ads Published" },
+      { value: "30-40%", label: "Average Media Buying Savings" },
+      { value: "National", label: "Pan-India Publication Network" },
+      { value: "18+", label: "Years Print Leadership" },
+    ],
+    capabilities: [
+      {
+        title: "Advertisement Design",
+        copy: "Readers spend only a few seconds on each page, so we design ads with clear headlines and layouts that catch the eye and match your brand.",
+        details: [
+          "Newspaper Ad Design",
+          "Magazine Ad Design",
+          "Brochure & Flyer Design",
+          "Front Page Wrap Ads",
+          "Ads Resized for Different Newspapers",
+          "Consistent Brand Look",
+        ],
+        subService: "advertisement-designing",
+      },
+      {
+        title: "Ad Placement",
+        copy: "We choose the right newspaper, city, and page for your ad, so it reaches the people most likely to become your customers.",
+        details: [
+          "Choosing the Right Newspaper",
+          "City & Regional Targeting",
+          "Page & Position Selection",
+          "Magazine Placement",
+          "Hindi & Regional Newspapers",
+          "Campaigns Across India",
+        ],
+        subService: "ad-placements",
+      },
+      {
+        title: "Copywriting",
+        copy: "Most readers only glance at an ad, so we write short, clear headlines and copy that make them stop and respond.",
+        details: [
+          "Headlines & Taglines",
+          "Ad Text",
+          "Calls to Action",
+          "Brochure Copy",
+          "Hindi & English Copy",
+          "Consistent Brand Messaging",
+        ],
+        subService: "copywriting",
+      },
+      {
+        title: "Price Negotiation",
+        copy: "We speak directly with newspapers to get you better prices and better ad positions, so your budget goes further.",
+        details: [
+          "Better Ad Rates",
+          "Package Deals",
+          "Premium Position Booking",
+          "Clear Cost Breakdowns",
+          "Budget Planning",
+          "Ad Space Buying",
+        ],
+        subService: "negotiating-rates",
+      },
+      {
+        title: "Choosing the Right Ad Size",
+        copy: "A bigger ad isn’t always better. We suggest the size that gets noticed without wasting your budget.",
+        details: [
+          "Front Page Wrap Ads",
+          "Full Page & Half Page Ads",
+          "Quarter Page Ads",
+          "Small Front Page Ads",
+          "Classified Display Ads",
+          "Size Planning for Your Budget",
+        ],
+        subService: "ad-size-optimization",
+      },
+      {
+        title: "Ad Timing",
+        copy: "The right day matters. We time your ads around launches, festivals, and weekends, when your audience is most likely to read.",
+        details: [
+          "Launch Timing",
+          "Festival & Seasonal Planning",
+          "Weekend & Supplement Ads",
+          "How Often Your Ad Appears",
+          "Ads Across Multiple Cities",
+          "Checking That Ads Ran Correctly",
+        ],
+        subService: "advertisement-scheduling",
+      },
+    ],
+    deliverables: [
+      "Custom Pan-India Print Media Scheduling & Rate Plan",
+      "High-Resolution Print-Ready Artwork (CMYK / ISO profiles)",
+      "Release Orders (RO) & Verified Publication Tear-Sheets",
+      "OOH Geotagged Site Audits & Illumination Verification",
+      "Circulation & Audience Demographic Reports",
+      "Crisis Replacement & Placement Guarantee Support",
+    ],
+    process: [
+      {
+        step: "01",
+        km: "KM 01",
+        title: "Requirement & Audience Analysis",
+        copy: "We understand your goal, budget, and audience, and identify the publications, editions, and cities that reach them.",
+      },
+      {
+        step: "02",
+        km: "KM 02",
+        title: "Media Planning & Rate Negotiation",
+        copy: "We build a media plan and negotiate rates and positions with publishers on your behalf.",
+      },
+      {
+        step: "03",
+        km: "KM 03",
+        title: "Ad Design & Approval",
+        copy: "Headlines and layouts are designed for print, sized to the paper’s column grid and shared with you for approval.",
+      },
+      {
+        step: "04",
+        km: "KM 04",
+        title: "Booking, Release & Reporting",
+        copy: "We book the ad, check each insertion once the paper is out, and share proof of publication with you.",
+      },
+    ],
+    whyUs: [
+      {
+        title: "Member of the Indian Newspaper Society",
+        copy: "Our INS accreditation and established publisher relationships help us secure better rates and strong positions for your ads.",
+      },
+      {
+        title: "Print design that works on paper",
+        copy: "Our in-house team designs for real newsprint and magazine paper, so your ad looks as good printed as it does on screen.",
+      },
+      {
+        title: "A print innovator since 2012",
+        copy: "We pioneered centrespread storytelling in Hindustan Times, and we’ve been helping brands make print memorable ever since.",
+      },
+    ],
+    layout: {
+      problemSummary:
+        "Even today, people trust what they read in a newspaper. As a member of the Indian Newspaper Society, Ritz Media World plans, designs, and books ads in leading newspapers such as The Times of India, Hindustan Times, and Dainik Jagran, along with regional newspapers and magazines across India.",
+      problemFlags: [
+        {
+          title: "Right ad, wrong newspaper",
+          copy: "Even a great ad is wasted if it appears in a newspaper or city where your customers don’t read.",
+        },
+        {
+          title: "Paying full price",
+          copy: "Without strong relationships with newspapers, brands often pay more for the same ad space.",
+        },
+        {
+          title: "Seen but skipped",
+          copy: "Readers spend only a few seconds on each page. If the design and headline don’t grab attention, the ad is ignored.",
+        },
+      ],
+      planLede: "From design to booking, here’s what we handle for you.",
+      wallLede: "Print campaigns from brands that trusted us with their name.",
+      intentTitle: { lead: "Why brands trust us", accent: "with their print ads." },
+      faqs: [
+        {
+          question: "What print advertising services does Ritz Media World offer?",
+          answer:
+            "Ritz Media World offers newspaper and magazine advertising, including ad design, placement, copywriting, rate negotiation, size optimisation, and scheduling. As a print advertising agency in Noida, we book ads in leading national and regional publications across India.",
+        },
+        {
+          question: "How much does newspaper advertising cost?",
+          answer:
+            "The cost of a newspaper ad depends on the publication, edition, city, ad size, page position, and release date. Share your requirements, and we’ll send a media plan with negotiated rates.",
+        },
+        {
+          question: "How do I book a matrimonial ad in Hindustan Times?",
+          answer:
+            "Share your ad text, preferred editions, and release date with us, and we’ll suggest the right format, confirm the cost, and book your Hindustan Times matrimonial ad.",
+        },
+        {
+          question: "Can I advertise in multiple newspapers at once?",
+          answer:
+            "Yes. We plan and book multi-publication campaigns across national and regional newspapers, so your ad runs in all the right editions at the same time.",
+        },
+        {
+          question: "How long does newspaper ad booking take?",
+          answer:
+            "Many newspaper ads can be booked within a few days, depending on the publication’s deadlines and the ad type. Front-page and premium positions usually need more notice, so we recommend planning ahead.",
+        },
+      ],
+    },
+};
+
 const ALL_SERVICES: ServiceDetail[] = [
   {
     id: "digital",
@@ -462,210 +668,13 @@ const ALL_SERVICES: ServiceDetail[] = [
       ],
     },
   },
+  PRINT_ADVERTISING_SERVICE,
   {
-    id: "print",
-    slug: "print-advertising",
-    name: "Print Advertising",
-    uppercaseName: "PRINT ADVERTISING",
-    engine: "Engine Two · Digital & Media",
-    kicker: "KM 06 · Ink that stops a reader",
-    heroTitle: { lead: "Print Advertising Agency", accent: "for ads people actually read." },
-    tagline:
-      "Newspaper and magazine ads that are designed to be noticed, placed where your audience reads, and booked at the right price.",
-    heading: "Print advertising that still stops a reader in their tracks",
-    problemHeading: "Newspaper ads that people still notice and trust",
-    shortDescription:
-      "National daily front-pages, high-visibility highway hoardings, airport media, and prestige magazine spreads.",
-    definitionText:
-      "Print advertising means placing ads in newspapers, magazines, and other printed publications to reach readers in specific cities, languages, and audience groups.",
-    fullOverview:
-      "In a world of endless scrolling, a newspaper ad still carries trust and staying power. As a member of the Indian Newspaper Society, Ritz Media World plans, designs, and books print advertising across leading publications such as The Times of India, Hindustan Times, and Dainik Jagran, as well as regional newspapers and magazines across India.",
-    image:
-      "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1400&q=80",
-    accentColor: "#1e3a8a",
-    tags: ["Newspaper Ads", "OOH Hoardings", "Magazines", "Transit Media", "Airport Ads", "Media Buying"],
-    stats: [
-      { value: "10,000+", label: "Print & Outdoor Ads Published" },
-      { value: "30-40%", label: "Average Media Buying Savings" },
-      { value: "National", label: "Pan-India Publication Network" },
-      { value: "18+", label: "Years Print Leadership" },
-    ],
-    capabilities: [
-      {
-        title: "Advertisement Design",
-        copy: "Readers spend only a few seconds on each page, so we design ads with clear headlines and layouts that catch the eye and match your brand.",
-        details: [
-          "Newspaper Ad Design",
-          "Magazine Ad Design",
-          "Brochure & Flyer Design",
-          "Front Page Wrap Ads",
-          "Ads Resized for Different Newspapers",
-          "Consistent Brand Look",
-        ],
-        subService: "advertisement-designing",
-      },
-      {
-        title: "Ad Placement",
-        copy: "We choose the right newspaper, city, and page for your ad, so it reaches the people most likely to become your customers.",
-        details: [
-          "Choosing the Right Newspaper",
-          "City & Regional Targeting",
-          "Page & Position Selection",
-          "Magazine Placement",
-          "Hindi & Regional Newspapers",
-          "Campaigns Across India",
-        ],
-        subService: "ad-placements",
-      },
-      {
-        title: "Copywriting",
-        copy: "Most readers only glance at an ad, so we write short, clear headlines and copy that make them stop and respond.",
-        details: [
-          "Headlines & Taglines",
-          "Ad Text",
-          "Calls to Action",
-          "Brochure Copy",
-          "Hindi & English Copy",
-          "Consistent Brand Messaging",
-        ],
-        subService: "copywriting",
-      },
-      {
-        title: "Price Negotiation",
-        copy: "We speak directly with newspapers to get you better prices and better ad positions, so your budget goes further.",
-        details: [
-          "Better Ad Rates",
-          "Package Deals",
-          "Premium Position Booking",
-          "Clear Cost Breakdowns",
-          "Budget Planning",
-          "Ad Space Buying",
-        ],
-        subService: "negotiating-rates",
-      },
-      {
-        title: "Choosing the Right Ad Size",
-        copy: "A bigger ad isn’t always better. We suggest the size that gets noticed without wasting your budget.",
-        details: [
-          "Front Page Wrap Ads",
-          "Full Page & Half Page Ads",
-          "Quarter Page Ads",
-          "Small Front Page Ads",
-          "Classified Display Ads",
-          "Size Planning for Your Budget",
-        ],
-        subService: "ad-size-optimization",
-      },
-      {
-        title: "Ad Timing",
-        copy: "The right day matters. We time your ads around launches, festivals, and weekends, when your audience is most likely to read.",
-        details: [
-          "Launch Timing",
-          "Festival & Seasonal Planning",
-          "Weekend & Supplement Ads",
-          "How Often Your Ad Appears",
-          "Ads Across Multiple Cities",
-          "Checking That Ads Ran Correctly",
-        ],
-        subService: "advertisement-scheduling",
-      },
-    ],
-    deliverables: [
-      "Custom Pan-India Print Media Scheduling & Rate Plan",
-      "High-Resolution Print-Ready Artwork (CMYK / ISO profiles)",
-      "Release Orders (RO) & Verified Publication Tear-Sheets",
-      "OOH Geotagged Site Audits & Illumination Verification",
-      "Circulation & Audience Demographic Reports",
-      "Crisis Replacement & Placement Guarantee Support",
-    ],
-    process: [
-      {
-        step: "01",
-        km: "KM 01",
-        title: "Requirement & Audience Analysis",
-        copy: "We understand your goal, budget, and audience, and identify the publications, editions, and cities that reach them.",
-      },
-      {
-        step: "02",
-        km: "KM 02",
-        title: "Media Planning & Rate Negotiation",
-        copy: "We build a media plan and negotiate rates and positions with publishers on your behalf.",
-      },
-      {
-        step: "03",
-        km: "KM 03",
-        title: "Ad Design & Approval",
-        copy: "Headlines and layouts are designed for print, sized to the paper’s column grid and shared with you for approval.",
-      },
-      {
-        step: "04",
-        km: "KM 04",
-        title: "Booking, Release & Reporting",
-        copy: "We book the ad, check each insertion once the paper is out, and share proof of publication with you.",
-      },
-    ],
-    whyUs: [
-      {
-        title: "Member of the Indian Newspaper Society",
-        copy: "Our INS accreditation and established publisher relationships help us secure better rates and strong positions for your ads.",
-      },
-      {
-        title: "Print design that works on paper",
-        copy: "Our in-house team designs for real newsprint and magazine paper, so your ad looks as good printed as it does on screen.",
-      },
-      {
-        title: "A print innovator since 2012",
-        copy: "We pioneered centrespread storytelling in Hindustan Times, and we’ve been helping brands make print memorable ever since.",
-      },
-    ],
-    layout: {
-      problemSummary:
-        "Even today, people trust what they read in a newspaper. As a member of the Indian Newspaper Society, Ritz Media World plans, designs, and books ads in leading newspapers such as The Times of India, Hindustan Times, and Dainik Jagran, along with regional newspapers and magazines across India.",
-      problemFlags: [
-        {
-          title: "Right ad, wrong newspaper",
-          copy: "Even a great ad is wasted if it appears in a newspaper or city where your customers don’t read.",
-        },
-        {
-          title: "Paying full price",
-          copy: "Without strong relationships with newspapers, brands often pay more for the same ad space.",
-        },
-        {
-          title: "Seen but skipped",
-          copy: "Readers spend only a few seconds on each page. If the design and headline don’t grab attention, the ad is ignored.",
-        },
-      ],
-      planLede: "From design to booking, here’s what we handle for you.",
-      wallLede: "Print campaigns from brands that trusted us with their name.",
-      intentTitle: { lead: "Why brands trust us", accent: "with their print ads." },
-      faqs: [
-        {
-          question: "What print advertising services does Ritz Media World offer?",
-          answer:
-            "Ritz Media World offers newspaper and magazine advertising, including ad design, placement, copywriting, rate negotiation, size optimisation, and scheduling. As a print advertising agency in Noida, we book ads in leading national and regional publications across India.",
-        },
-        {
-          question: "How much does newspaper advertising cost?",
-          answer:
-            "The cost of a newspaper ad depends on the publication, edition, city, ad size, page position, and release date. Share your requirements, and we’ll send a media plan with negotiated rates.",
-        },
-        {
-          question: "How do I book a matrimonial ad in Hindustan Times?",
-          answer:
-            "Share your ad text, preferred editions, and release date with us, and we’ll suggest the right format, confirm the cost, and book your Hindustan Times matrimonial ad.",
-        },
-        {
-          question: "Can I advertise in multiple newspapers at once?",
-          answer:
-            "Yes. We plan and book multi-publication campaigns across national and regional newspapers, so your ad runs in all the right editions at the same time.",
-        },
-        {
-          question: "How long does newspaper ad booking take?",
-          answer:
-            "Many newspaper ads can be booked within a few days, depending on the publication’s deadlines and the ad type. Front-page and premium positions usually need more notice, so we recommend planning ahead.",
-        },
-      ],
-    },
+    ...PRINT_ADVERTISING_SERVICE,
+    id: "news-paper",
+    slug: "news-paper",
+    name: "News Paper",
+    uppercaseName: "NEWS PAPER",
   },
   {
     id: "radio",
