@@ -17,7 +17,16 @@ export default function CelebrityEndorsementVideosPage() {
       accent="with star power."
       lede="Celebrity-led campaigns, endorsements, and brand moments created to give the message a face people remember."
       playlistId="PLF2LkcQMvAI8IZ0MHK36floa8TZAfQVOW"
-      videoCount={8}
+      videoNames={[
+        "Madhusudan Dahi ft. Saurabh Shukla",
+        "Dev adi dev Mahadev",
+        "Sikka Group",
+        "Migsun",
+        "Palm Infra ft. Parineeti Chopra",
+        "RNB Global University",
+        "Uttarakhand Tourism ft. Virat Kohli",
+        "Earth Infrastructure",
+      ]}
     />
   );
 }

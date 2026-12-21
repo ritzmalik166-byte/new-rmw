@@ -72,6 +72,11 @@ export function AboutJourney() {
         const road = root.querySelector<HTMLElement>(".about-journey-road");
         const truck = root.querySelector<HTMLElement>(".about-journey-truck");
         const cards = root.querySelectorAll<HTMLElement>(".about-journey-stop");
+        const stacked = window.matchMedia("(max-width: 900px), (orientation: portrait), (max-height: 540px)").matches;
+        if (stacked) {
+          gsap.set(cards, { clearProps: "transform", autoAlpha: 1 });
+          return;
+        }
         gsap.set(cards, { y: 0, autoAlpha: 1, xPercent: -50 });
         if (!road || !truck) return;
         gsap.set(truck, { x: truckEnd(road, truck) });
@@ -87,12 +92,12 @@ export function AboutJourney() {
 
         match = gsap.matchMedia();
 
-        match.add("(max-width: 900px), (orientation: portrait)", () => {
+        match.add("(max-width: 900px), (orientation: portrait), (max-height: 540px)", () => {
           const cards = root.querySelectorAll<HTMLElement>(".about-journey-stop");
           gsap.set(cards, { clearProps: "transform", autoAlpha: 1 });
         });
 
-        match.add("(min-width: 901px) and (orientation: landscape)", () => {
+        match.add("(min-width: 901px) and (min-height: 541px) and (orientation: landscape)", () => {
           const road = root.querySelector<HTMLElement>(".about-journey-road");
           const truck = root.querySelector<HTMLElement>(".about-journey-truck");
           const cards = root.querySelectorAll<HTMLElement>(".about-journey-stop");
@@ -159,7 +164,7 @@ export function AboutJourney() {
           <h2 className="about-journey-title">Our Journey</h2>
         </div>
         <p className="about-journey-intro">
-          Each stop along the way added something new to how we work.<br />
+          Each stop along the way added something new to how we work.{" "}<br />
           These are the milestones that turned a young agency into the full-service partner it is today.
         </p>
       </div>

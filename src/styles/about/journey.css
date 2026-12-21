@@ -233,7 +233,7 @@
   background: url("/about/diagonal-stripes.png") repeat-x left center / auto 100%;
 }
 
-@media (min-width: 901px) and (orientation: landscape) {
+@media (min-width: 901px) and (min-height: 541px) and (orientation: landscape) {
   .about-journey {
     box-sizing: border-box;
     display: flex;
@@ -296,8 +296,10 @@
   }
 }
 
-@media (max-width: 900px), (orientation: portrait) {
-  main > .about-journey {
+@media (max-width: 900px),
+(orientation: portrait),
+(max-height: 540px) {
+  main>.about-journey {
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
@@ -305,17 +307,19 @@
     padding: 64px var(--site-gutter) 0;
   }
 
-  main > .about-journey .about-journey-head {
+  main>.about-journey .about-journey-head {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
   }
 
-  main > .about-journey .about-journey-intro {
-    max-width: none;
-    text-align: left;
+  main>.about-journey .about-journey-intro {
+    max-width: 52ch;
+    text-align: center;
   }
 
-  main > .about-journey .about-journey-map {
+  main>.about-journey .about-journey-map {
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -324,13 +328,13 @@
     margin-top: 32px;
   }
 
-  main > .about-journey .about-journey-road {
+  main>.about-journey .about-journey-road {
     display: none;
   }
 
-  main > .about-journey .about-journey-stop,
-  main > .about-journey .about-journey-stop.is-above,
-  main > .about-journey .about-journey-stop.is-below {
+  main>.about-journey .about-journey-stop,
+  main>.about-journey .about-journey-stop.is-above,
+  main>.about-journey .about-journey-stop.is-below {
     position: relative;
     top: auto;
     bottom: auto;
@@ -342,11 +346,16 @@
     text-align: start;
   }
 
-  main > .about-journey .about-journey-stop::after {
+  main>.about-journey .about-journey-stop :is(p, h3) {
+    margin-inline: 0;
+    text-align: start !important;
+  }
+
+  main>.about-journey .about-journey-stop::after {
     display: none;
   }
 
-  main > .about-journey .about-journey-stripes {
+  main>.about-journey .about-journey-stripes {
     margin-top: 40px;
     margin-right: calc(-1 * var(--site-gutter));
     margin-left: calc(-1 * var(--site-gutter));
@@ -365,18 +374,18 @@
   }
 }
 
-@media (min-width: 640px) and ((max-width: 900px) or (orientation: portrait)) {
-  .about-journey-map {
+@media (min-width: 640px) and ((max-width: 900px) or (orientation: portrait) or (max-height: 540px)) {
+  main>.about-journey .about-journey-map {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .about-journey-stop:nth-child(5) {
+  main>.about-journey .about-journey-stop:nth-child(5) {
     grid-column: 1 / -1;
   }
 }
 
-@media (min-width: 901px) and (max-width: 1100px) and (orientation: landscape) {
+@media (min-width: 901px) and (max-width: 1100px) and (min-height: 541px) and (orientation: landscape) {
   .about-journey-stop {
     width: 148px;
     padding: 12px 12px 14px;
@@ -402,7 +411,9 @@
   }
 }
 
-@media (max-width: 900px), (orientation: portrait) {
+@media (max-width: 900px),
+(orientation: portrait) {
+
   .about-journey-stop,
   .about-journey-stop.is-above,
   .about-journey-stop.is-below {
