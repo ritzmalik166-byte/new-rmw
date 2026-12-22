@@ -40,7 +40,10 @@ export interface ServiceLayoutCopy {
   problemFlags?: ServicePoint[];
   planKicker?: string;
   planLede?: string;
+  planClosing?: string;
   planCta?: string;
+  queryLede?: string;
+  intentKicker?: string;
   intentTitle?: { lead: string; accent: string };
   intentPoints?: ServicePoint[];
   intentTape?: [string, string];
@@ -48,6 +51,7 @@ export interface ServiceLayoutCopy {
   wallTitle?: string;
   wallHiddenHeading?: string;
   wallLede?: string;
+  proofDisclaimer?: string;
   hideProof?: boolean;
   /** Optional illustrated sign; an HTML sign is rendered when omitted. */
   requirementsSign?: { src: string; alt: string };
@@ -69,6 +73,7 @@ export interface ServiceDetail {
   heading: string;
   shortDescription: string;
   fullOverview: string;
+  definitionLabel?: string;
   definitionText?: string;
   cardTags?: string[];
   truckArt?: { before: string; hindi: string; after: string };
@@ -670,11 +675,213 @@ const ALL_SERVICES: ServiceDetail[] = [
   },
   PRINT_ADVERTISING_SERVICE,
   {
-    ...PRINT_ADVERTISING_SERVICE,
     id: "news-paper",
     slug: "news-paper",
     name: "News Paper",
     uppercaseName: "NEWS PAPER",
+    engine: "Engine Two · Digital & Media",
+    kicker: "KM 06 · Ink that stops a reader",
+    heroTitle: { lead: "Newspaper Advertising Agency", accent: "for ads people actually read." },
+    tagline:
+      "Newspaper and print advertisements designed to get noticed and reach the right audience. From newspaper ad booking and creative design to print media planning and placement, we help brands connect with readers through leading publications across India.",
+    heading: "Newspaper ads that people still notice and trust.",
+    problemHeading: "Newspaper ads that people still notice and trust.",
+    shortDescription:
+      "Newspaper ad booking, creative print design, magazine campaigns, and strategic media placement across India.",
+    definitionLabel: "Newspaper & Print Advertising",
+    definitionText:
+      "Newspaper and print advertising help businesses communicate with readers through trusted publications. From display advertisements and classified ads to magazine campaigns and promotional print materials, these advertising formats offer businesses different ways to reach their target audiences across cities and regions.",
+    fullOverview:
+      "Newspapers continue to be a trusted advertising medium for businesses looking to reach readers across different markets. As a member of the Indian Newspaper Society, Ritz Media World helps brands plan, design and book advertisements in leading newspapers such as The Times of India, Hindustan Times and Dainik Jagran, along with regional newspapers and magazines across India.",
+    image:
+      "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1400&q=80",
+    accentColor: "#1e3a8a",
+    tags: ["Newspaper Ads", "Front Page", "Magazines", "Print Advertising", "Media Planning"],
+    stats: [
+      { value: "10,000+", label: "Print & Outdoor Ads Published" },
+      { value: "30–40%", label: "Average Media Buying Savings" },
+      { value: "National", label: "Pan-India Publication Network" },
+      { value: "18+", label: "Years of Advertising Experience" },
+    ],
+    capabilities: [
+      {
+        title: "Advertisement Design",
+        copy: "Readers spend only a few seconds on each page, so an advertisement needs to communicate its message clearly. We design newspaper and magazine advertisements with strong headlines, relevant visuals and layouts that match your brand and publication requirements.",
+        details: [
+          "Newspaper Ad Design",
+          "Magazine Ad Design",
+          "Print Advertisement Design",
+          "Front-Page Advertisement Design",
+          "Newspaper Ad Resizing",
+          "Consistent Brand Look",
+        ],
+        subService: "advertisement-designing",
+      },
+      {
+        title: "Ad Placement",
+        copy: "The right publication, city and page position can make a difference to your campaign. We help you select suitable newspapers and magazines based on your target audience, advertising objectives and budget.",
+        details: [
+          "Choosing the Right Newspaper",
+          "National & Regional Newspaper Selection",
+          "Magazine Advertising Placement",
+          "City & Regional Targeting",
+          "Page & Position Selection",
+          "Campaigns Across India",
+        ],
+        subService: "ad-placements",
+      },
+      {
+        title: "Copywriting",
+        copy: "Good advertising starts with a clear message. We write headlines, advertising copy and promotional content that communicate your brand's message, highlight important details and encourage readers to take action.",
+        details: [
+          "Headlines & Taglines",
+          "Newspaper Ad Copy",
+          "Magazine Advertisement Copy",
+          "Calls to Action",
+          "Hindi & English Copywriting",
+          "Consistent Brand Messaging",
+        ],
+        subService: "copywriting",
+      },
+      {
+        title: "Price Negotiation",
+        copy: "Advertising rates vary depending on the publication, edition, location, size and page position. We help compare available options, discuss applicable rates and plan advertising campaigns according to your budget.",
+        details: [
+          "Newspaper Advertising Rates",
+          "Magazine Advertising Rates",
+          "Publication-Wise Rate Comparison",
+          "Advertising Packages",
+          "Premium Position Booking",
+          "Budget Planning",
+        ],
+        subService: "negotiating-rates",
+      },
+      {
+        title: "Choosing the Right Ad Size",
+        copy: "A bigger advertisement is not always better. We help you select a suitable advertisement size and format based on your campaign objective, message, publication specifications and available budget.",
+        details: [
+          "Front-Page Advertisement Formats",
+          "Full-Page & Half-Page Ads",
+          "Quarter-Page Ads",
+          "Classified Display Ads",
+          "Magazine Ad Formats",
+          "Size Planning for Your Budget",
+        ],
+        subService: "ad-size-optimization",
+      },
+      {
+        title: "Ad Timing",
+        copy: "The right publication date matters. We coordinate advertising schedules around product launches, festivals, promotional campaigns and important business announcements to help brands reach readers at suitable times.",
+        details: [
+          "Advertisement Release Scheduling",
+          "Product Launch Campaigns",
+          "Festival & Seasonal Planning",
+          "Weekend & Supplement Ads",
+          "Multiple-Day Campaigns",
+          "Publication Confirmation",
+        ],
+        subService: "advertisement-scheduling",
+      },
+    ],
+    deliverables: PRINT_ADVERTISING_SERVICE.deliverables,
+    process: [
+      {
+        step: "01",
+        km: "KM 01",
+        title: "Requirement & Audience Analysis",
+        copy: "We understand your advertising goals, budget and target audience. Based on your requirements, we identify suitable newspapers, magazines, editions and locations for your campaign.",
+      },
+      {
+        step: "02",
+        km: "KM 02",
+        title: "Media Planning & Rate Negotiation",
+        copy: "We prepare a media plan based on your requirements and coordinate with publications to discuss advertising rates, available positions and suitable booking options.",
+      },
+      {
+        step: "03",
+        km: "KM 03",
+        title: "Ad Design & Approval",
+        copy: "Our creative team prepares newspaper and print advertisements according to the selected publication's specifications. We share the artwork for your approval before proceeding with the booking.",
+      },
+      {
+        step: "04",
+        km: "KM 04",
+        title: "Booking, Release & Reporting",
+        copy: "Once approved, we coordinate the advertisement booking and publication schedule. After the release, we follow up and share available proof of publication.",
+      },
+    ],
+    whyUs: [
+      {
+        title: "Member of the Indian Newspaper Society",
+        copy: "Our INS membership and established publisher relationships support our newspaper advertising operations, media planning and publication coordination.",
+      },
+      {
+        title: "Print design that works on paper",
+        copy: "Our in-house creative team understands the requirements of newspaper and magazine advertising. We focus on clear communication, suitable layouts and artwork that follows publication specifications.",
+      },
+      {
+        title: "Advertising experience since 2008",
+        copy: "From traditional print media to integrated advertising solutions, we bring years of experience in helping brands communicate with their audiences through creative campaigns.",
+      },
+    ],
+    layout: {
+      problemSummary:
+        "Newspapers continue to be a trusted advertising medium for businesses looking to reach readers across different markets. As a member of the Indian Newspaper Society, Ritz Media World helps brands plan, design and book advertisements in leading newspapers such as The Times of India, Hindustan Times and Dainik Jagran, along with regional newspapers and magazines across India.",
+      problemFlags: [
+        {
+          title: "Right ad, wrong newspaper",
+          copy: "Even a well-designed advertisement can miss its audience if it appears in the wrong publication, edition or city. Choosing the right newspaper and readership is an important part of campaign planning.",
+        },
+        {
+          title: "Paying more for ad space",
+          copy: "Without proper media planning and publication coordination, businesses may spend more than necessary on advertising. Comparing available rates and formats helps make better use of the budget.",
+        },
+        {
+          title: "Seen but skipped",
+          copy: "Readers often scan newspaper pages quickly. A weak headline, unclear message or cluttered layout can make an advertisement easy to overlook.",
+        },
+      ],
+      planKicker: "Newspaper & Print Advertising Services",
+      planLede: "From advertisement design to media planning and publication booking, here's what we handle for you.",
+      planClosing: "One connected programme. A clear scope for every newspaper and print advertising service.",
+      planCta: "Let's Discuss Your Advertising Requirements",
+      queryLede:
+        "Tell us what you need for Newspaper & Print Advertising. Share your advertising requirements, and our team will help you explore suitable publications, formats and campaign options.",
+      wallKicker: "Our Portfolio",
+      wallLede: "Newspaper and print campaigns from brands that trusted us with their name.",
+      intentKicker: "Why Choose Ritz Media World",
+      intentTitle: { lead: "Why brands trust us", accent: "with their print ads." },
+      intentTape: ["Ideas that travel.", "Horn ओके please"],
+      proofDisclaimer:
+        "Results and performance figures are based on programme benchmarks and may vary by brand, market, campaign scope and implementation.",
+      faqs: [
+        {
+          question: "What newspaper and print advertising services does Ritz Media World offer?",
+          answer:
+            "Ritz Media World offers newspaper and print advertising solutions, including newspaper ad design, magazine advertising, media planning, advertisement placement, copywriting, rate coordination and publication scheduling. We help businesses plan campaigns across leading national and regional publications in India.",
+        },
+        {
+          question: "How much does newspaper advertising cost?",
+          answer:
+            "Newspaper advertising rates depend on the publication, edition, city, advertisement size, page position and release date. Share your requirements with us, and our team will help you explore suitable advertising options and applicable rates.",
+        },
+        {
+          question: "How do I book a matrimonial ad in Hindustan Times?",
+          answer:
+            "Share your advertisement text, preferred editions and release date with us. Our team will help you select the appropriate format, check the applicable cost and coordinate your Hindustan Times matrimonial advertisement booking.",
+        },
+        {
+          question: "Can I advertise in multiple newspapers at once?",
+          answer:
+            "Yes. We help plan and coordinate multi-publication campaigns across national and regional newspapers. You can target different cities and editions according to your advertising objectives and budget.",
+        },
+        {
+          question: "Can Ritz Media World handle magazine and other print advertising?",
+          answer:
+            "Yes. Along with newspaper advertising, we can assist with magazine advertisements, print creative design and other print media advertising requirements. Available options depend on the publication, campaign scope and advertising objectives.",
+        },
+      ],
+    },
   },
   {
     id: "radio",
@@ -2112,5 +2319,7 @@ export function getAllServices(): ServiceDetail[] {
 }
 
 export function getRelatedServices(currentSlug: string, count = 3): ServiceDetail[] {
-  return SERVICES_LIST.filter((s) => s.slug !== currentSlug).slice(0, count);
+  const excluded = new Set([currentSlug]);
+  if (currentSlug === "news-paper") excluded.add("print-advertising");
+  return SERVICES_LIST.filter((s) => !excluded.has(s.slug)).slice(0, count);
 }

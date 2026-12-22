@@ -103,7 +103,19 @@ export default async function SubServicePage({
         lede={null}
         faqs={layout.faqs.map((faq) => ({ q: faq.question, a: faq.answer }))}
       />
-      <StartProject />
+      <StartProject
+        {...(service.slug === "news-paper"
+          ? {
+              title: "Get a Free Consultation for Your Newspaper & Print Advertising Campaign.",
+              pills: [
+                "Newspaper Advertising",
+                "Print Advertising",
+                "Magazine Advertising",
+                "Media Planning",
+              ],
+            }
+          : {})}
+      />
     </article>
   );
 }

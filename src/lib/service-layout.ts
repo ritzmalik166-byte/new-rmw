@@ -68,13 +68,19 @@ export function getServiceLayout(service: ServiceDetail, parts = service.capabil
     planLede:
       layout.planLede ??
       `Explore the work behind a complete ${service.name.replace(/\b[A-Z][a-z]+\b/g, (word) => word.toLowerCase())} programme.`,
+    planClosing: layout.planClosing ?? "One connected programme. A clear scope for every service.",
     planCta: layout.planCta ?? `Let's discuss your ${service.name} scope`,
+    queryLede: layout.queryLede,
+    intentKicker: layout.intentKicker ?? `The ${service.name} engine`,
     intentTitle: layout.intentTitle ?? { lead: `Why ${service.name}`, accent: "moves the needle." },
     intentPoints: layout.intentPoints ?? service.whyUs.slice(0, 3),
     intentTape: layout.intentTape ?? (["Ideas that travel", "Horn ओके please"] as [string, string]),
     wallKicker: layout.wallKicker ?? `Off the ${service.name} desk`,
     wallTitle: layout.wallTitle ?? "Work that went live.",
     wallHiddenHeading: layout.wallHiddenHeading,
+    proofDisclaimer:
+      layout.proofDisclaimer ??
+      "Illustrative programme benchmarks. Results vary by brand, market, scope and implementation; past performance does not guarantee future results.",
     hideProof: layout.hideProof ?? false,
     wallLede:
       layout.wallLede ?? "Campaigns, creatives and live dashboards from brands that trusted us with their name.",

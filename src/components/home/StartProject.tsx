@@ -175,8 +175,20 @@ function FieldIcon({ name }: { name: "user" | "mail" | "phone" | "tag" | "doc" |
   );
 }
 
-export function StartProject({ cta, headingLevel = "p" }: { cta?: string; headingLevel?: "p" | "h2" } = {}) {
+export function StartProject({
+  cta,
+  headingLevel = "p",
+  title,
+  pills,
+}: {
+  cta?: string;
+  headingLevel?: "p" | "h2";
+  title?: string;
+  pills?: readonly string[];
+} = {}) {
   const data = site.startProject;
+  const resolvedTitle = title ?? data.title;
+  const resolvedPills = pills ?? data.pills;
   const uid = useId();
   const phoneId = `${uid}-phone`;
   const otpId = `${uid}-otp`;
@@ -197,9 +209,9 @@ export function StartProject({ cta, headingLevel = "p" }: { cta?: string; headin
   const [submitError, setSubmitError] = useState("");
   const [sentName, setSentName] = useState("");
 
-  const accentAt = data.title.indexOf("Free");
-  const titleBefore = accentAt >= 0 ? data.title.slice(0, accentAt) : data.title;
-  const titleAfter = accentAt >= 0 ? data.title.slice(accentAt + "Free".length) : "";
+  const accentAt = resolvedTitle.indexOf("Free");
+  const titleBefore = accentAt >= 0 ? resolvedTitle.slice(0, accentAt) : resolvedTitle;
+  const titleAfter = accentAt >= 0 ? resolvedTitle.slice(accentAt + "Free".length) : "";
 
   const smsAvailable = values.dial === OTP_DIAL_CODE;
   const bySms = smsAvailable && !useEmail;
@@ -408,10 +420,10 @@ export function StartProject({ cta, headingLevel = "p" }: { cta?: string; headin
               </p>
             )}
             <ul className="audit-pills">
-              {data.pills.map((pill) => (
+              {resolvedPills.map((pill) => (
                 <li key={pill}>
                   <span className="audit-pill">
-                    {pillIcons[pill as keyof typeof pillIcons]}
+                    {pillIcons[pill as keyof typeof pillIcons] ?? <FieldIcon name="tag" />}
                     {pill}
                   </span>
                 </li>

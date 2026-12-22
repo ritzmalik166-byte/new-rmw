@@ -42,7 +42,7 @@ export function ServiceLowerSections({ service, relatedServices }: ServiceLowerS
       <ServiceProcess service={service} />
       <ServiceWhy
         slug={service.slug}
-        name={service.name}
+        kicker={layout.intentKicker}
         title={layout.intentTitle}
         points={layout.intentPoints}
         tape={layout.intentTape}
@@ -261,13 +261,13 @@ function ServiceProcess({ service }: { service: ServiceDetail }) {
 
 function ServiceWhy({
   slug,
-  name,
+  kicker,
   title,
   points,
   tape,
 }: {
   slug: string;
-  name: string;
+  kicker: string;
   title: { lead: string; accent: string };
   points: { title: string; copy: string }[];
   tape: [string, string];
@@ -282,7 +282,7 @@ function ServiceWhy({
         <header>
           <p data-hm-fade className="hm-kicker is-light">
             <span className="hm-pill">KM 05</span>
-            <span>The {name} engine</span>
+            <span>{kicker}</span>
           </p>
           <HmTitle
             id="sd-why-title"
@@ -320,7 +320,7 @@ function ServiceWhy({
 function ServiceProof({ service, relatedServices }: ServiceLowerSectionsProps) {
   const rootRef = useRef<HTMLElement>(null);
   useHomeReveal(rootRef);
-  const { proofTitle, proofHiddenHeading } = getServiceLayout(service);
+  const { proofTitle, proofHiddenHeading, proofDisclaimer } = getServiceLayout(service);
 
   return (
     <section ref={rootRef} id="stats" className="hm sd-proof" aria-labelledby="sd-proof-title">
@@ -352,8 +352,7 @@ function ServiceProof({ service, relatedServices }: ServiceLowerSectionsProps) {
           ))}
         </ul>
         <p data-hm-fade className="sd-disclaimer">
-          <span aria-hidden>✳</span> Illustrative programme benchmarks. Results vary by brand, market, scope
-          and implementation; past performance does not guarantee future results.
+          <span aria-hidden>✳</span> {proofDisclaimer}
         </p>
 
         <nav data-hm-fade className="sd-exits" aria-label="Related services">
