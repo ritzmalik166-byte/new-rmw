@@ -17,7 +17,7 @@ const WALL_TILTS = [-2.5, 1.8, -1.2, 2.4];
 
 const PORTFOLIO_HIGHLIGHT_BY_SERVICE: Record<string, string> = {
   "print-advertising": "creative-design",
-  "news-paper": "creative-design",
+  // "news-paper": "creative-design",
   "radio-advertising": "radio-ads",
   "celebrity-endorsements": "celebrity-spotlight",
   "creative-services": "creative-trio",
