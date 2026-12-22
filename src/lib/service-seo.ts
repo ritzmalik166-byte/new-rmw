@@ -27,7 +27,10 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
     image: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1400&q=80",
   },
   "print-advertising": PRINT_ADVERTISING_SEO,
-  "news-paper": PRINT_ADVERTISING_SEO,
+  "news-paper": {
+    ...PRINT_ADVERTISING_SEO,
+    title: "Ritz Media World | Print and News Paper Advertising Agency India",
+  },
   "radio-advertising": {
     title: "Ritz Media World | Radio Advertising Agency India",
     description:
