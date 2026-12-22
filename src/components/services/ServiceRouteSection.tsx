@@ -41,6 +41,7 @@ const PROBLEM_KICKERS: Record<string, string> = {
   "content-marketing": "why content marketing works",
   "web-designing-and-development": "why your website matters",
   "print-advertising": "why print still works",
+  "news-paper": "why print still works",
   "radio-advertising": "why radio still works",
   "celebrity-endorsements": "why celebrity endorsements work",
   "influencer-marketing-agency-in-india": "why influencer marketing works",
@@ -158,7 +159,8 @@ export function ServiceRouteSection({ service, subServices = [] }: Props) {
         <div className="sd-brief-main">
           <blockquote data-hm-fade className="sd-define">
             <p className="sd-define-label">
-              What {/services$/i.test(service.name) ? "are" : "is"} {service.name}?
+              What {/services$/i.test(service.definitionLabel ?? service.name) ? "are" : "is"}{" "}
+              {service.definitionLabel ?? service.name}?
             </p>
             <p className="sd-define-text">{service.definitionText ?? service.shortDescription}</p>
           </blockquote>
@@ -293,7 +295,7 @@ export function ServiceRouteSection({ service, subServices = [] }: Props) {
             </div>
 
             <footer data-hm-fade className="sd-plan-foot">
-              <span>One connected programme. A clear scope for every service.</span>
+              <span>{layout.planClosing}</span>
               <a href="/contact.html" target="_blank" rel="noopener noreferrer" className="hm-link">
                 {layout.planCta}
                 <HmArrow />
@@ -304,7 +306,7 @@ export function ServiceRouteSection({ service, subServices = [] }: Props) {
 
         <aside className="sd-brief-aside">
           <div data-hm-fade className="sd-brief-desk">
-            <ServiceQueryForm service={service.name} />
+            <ServiceQueryForm service={service.name} lede={layout.queryLede} />
           </div>
 
           <ServiceQueryCta service={service.name} />
