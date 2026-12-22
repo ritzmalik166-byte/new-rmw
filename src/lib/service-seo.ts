@@ -7,7 +7,7 @@ export type ServiceSeo = {
 };
 
 const PRINT_ADVERTISING_SEO: ServiceSeo = {
-  title: "Ritz Media World | Print Advertising Agency India",
+  title: "Ritz Media World | Print and News Paper Advertising Agency India",
   description:
     "Reach the right audience with Ritz Media World's print advertising services. From newspaper and magazine ads to creative design and strategic ad placement.",
   image: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1400&q=80",
@@ -27,10 +27,7 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
     image: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1400&q=80",
   },
   "print-advertising": PRINT_ADVERTISING_SEO,
-  "news-paper": {
-    ...PRINT_ADVERTISING_SEO,
-    title: "Ritz Media World | Print and News Paper Advertising Agency India",
-  },
+  // "news-paper": PRINT_ADVERTISING_SEO,
   "radio-advertising": {
     title: "Ritz Media World | Radio Advertising Agency India",
     description:

@@ -255,14 +255,30 @@ const PRINT_ADVERTISING_CREATIVES: ServiceCreativeSet = {
     src: "/about/mile/print-veridia.jpg",
     alt: "Veridia newspaper ads in The Times of India laid out on a dark blue table",
     medium: "Print",
-    caption: "Ink that stays on the table.",
+    caption: "Ink. Ideas that stay.",
   },
   poster: WORK.renoxLegacy,
   wall: [
-    { ...WORK.renoxLegacy, medium: "The Times of India" },
-    { ...WORK.lauroraSaharanpur, medium: "The Times of India" },
-    { ...WORK.ghdGoa, medium: "Hindustan Times" },
-    { ...WORK.gulshanChess, medium: "HT City" },
+    {
+      ...WORK.renoxLegacy,
+      medium: "The Times of India",
+      caption: "Renox Thrive: A full-page newspaper advertisement designed to make a strong brand impression.",
+    },
+    {
+      ...WORK.lauroraSaharanpur,
+      medium: "The Times of India",
+      caption: "Laurora Group × Akshara Properties: A luxury real estate newspaper campaign promoting an extraordinary lifestyle in Saharanpur.",
+    },
+    {
+      ...WORK.ghdGoa,
+      medium: "Hindustan Times",
+      caption: "GHD Group: A newspaper campaign highlighting premium residential living in Goa.",
+    },
+    {
+      ...WORK.gulshanChess,
+      medium: "HT City",
+      caption: "Gulshan: A creative newspaper advertisement built around a memorable chess-inspired brand message.",
+    },
   ],
 };
 
@@ -280,6 +296,7 @@ export const SERVICE_CREATIVES: Record<string, ServiceCreativeSet> = {
     wall: [WORK.vvipTradition, WORK.renoxThrive, WORK.forestwalk, WORK.skyMansion],
   },
   "print-advertising": PRINT_ADVERTISING_CREATIVES,
+  /* Hidden for now; copy moved to PRINT_ADVERTISING_CREATIVES
   "news-paper": {
     badge: ["Front", "page"],
     scene: {
@@ -310,6 +327,7 @@ export const SERVICE_CREATIVES: Record<string, ServiceCreativeSet> = {
       },
     ],
   },
+  */
   "radio-advertising": {
     badge: ["On", "air"],
     scene: {
