@@ -8,7 +8,7 @@ type VideoGalleryProps = {
   accent: string;
   lede: string;
   playlistId: string;
-  videoCount: number;
+  videoNames: string[];
 };
 
 export function PortfolioVideoGallery({
@@ -16,7 +16,7 @@ export function PortfolioVideoGallery({
   accent,
   lede,
   playlistId,
-  videoCount,
+  videoNames,
 }: VideoGalleryProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [openVideo, setOpenVideo] = useState<number | null>(null);
@@ -55,32 +55,33 @@ export function PortfolioVideoGallery({
       <section className="pf-video-wall" aria-label={`${title} videos`}>
         <div className="hm-wrap">
           <div className="pf-video-grid">
-            {Array.from({ length: videoCount }, (_, index) => {
+            {videoNames.map((videoName, index) => {
               const number = index + 1;
+
               return (
                 <article className="pf-video-card" key={number}>
                   <div className="pf-video-frame">
                     <iframe
                       src={`https://www.youtube-nocookie.com/embed?list=${playlistId}&index=${number}`}
-                      title={`${title} video ${number}`}
+                      title={videoName}
                       loading="lazy"
                       tabIndex={-1}
                       aria-hidden="true"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
                     />
+
                     <button
                       type="button"
                       className="pf-video-open"
                       onClick={() => setOpenVideo(number)}
-                      aria-label={`Open ${title} video ${number}`}
+                      aria-label={`Open ${videoName}`}
                     />
                   </div>
+
                   <div className="pf-video-card-copy">
-                    <span>Film {String(number).padStart(2, "0")}</span>
-                    <h2>
-                      {title} · {number}
-                    </h2>
+                    {/* <span>Film {String(number).padStart(2, "0")}</span> */}
+                    <h2>{videoName}</h2>
                   </div>
                 </article>
               );
@@ -102,10 +103,11 @@ export function PortfolioVideoGallery({
           <div className="pf-video-modal-inner">
             <header className="pf-video-modal-head">
               <div>
-                <span>Now playing · Film {String(openVideo).padStart(2, "0")}</span>
-                <strong>
-                  {title} · {openVideo}
-                </strong>
+                <span>
+                  {/* Now playing · Film {String(openVideo).padStart(2, "0")} */}
+                  Now playing ·
+                </span>
+                <strong>{videoNames[openVideo - 1]}</strong>
               </div>
               <button type="button" className="pf-video-modal-close" onClick={() => setOpenVideo(null)}>
                 <span aria-hidden>×</span>

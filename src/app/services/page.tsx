@@ -94,7 +94,7 @@ export default function ServicesPage() {
         kicker="Engine Three"
         title="3D Rendering Services"
         copy="Photorealistic renders that show a project before it’s built, with the detail and clarity needed to make confident decisions."
-        km="KM 09"
+        km="KM 09 – 10"
         tone="#167a7d"
         border="scallop"
       />
