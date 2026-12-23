@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 196" fill="#fff" opacity=".35">
+  <defs><g id="flake" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none">
+    <path id="branch" d="M0-17V17M-5-13 0-8 5-13M-5 13 0 8 5 13"/>
+    <use href="#branch" transform="rotate(60)"/>
+    <use href="#branch" transform="rotate(120)"/>
+  </g></defs>
+  <use href="#flake" x="118" y="100"/>
+  <use href="#flake" transform="translate(221 42) scale(.65)"/>
+  <use href="#flake" transform="translate(41 165) scale(.8)"/>
+  <circle cx="54" cy="48" r="3"/><circle cx="179" cy="161" r="4"/><circle cx="227" cy="104" r="2"/>
+  <circle cx="135" cy="20" r="2"/><circle cx="38" cy="102" r="2"/><circle cx="167" cy="58" r="3"/>
+</svg>

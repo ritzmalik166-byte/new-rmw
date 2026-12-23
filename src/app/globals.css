@@ -1,5 +1,5 @@
 /* Invalidate Cache */
-@import "tailwindcss";
+@import "tailwindcss" source("../");
 @import "lenis/dist/lenis.css";
 
 @import "../styles/base/theme.css";
@@ -55,3 +55,5 @@
 
 @import "../styles/responsive/mobile-center.css";
 @import "../styles/responsive/tablet.css";
+
+@import "../styles/festive/christmas.css";

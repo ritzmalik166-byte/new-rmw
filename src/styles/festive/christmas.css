@@ -1,0 +1,135 @@
+/* Scope shared sections to the Christmas homepage, including the audit form. */
+.hm-hero[data-christmas] ~ .hm {
+  --hm-navy: #103f38;
+  --hm-pink: #b61633;
+  --hm-orange: #b61633;
+}
+
+.hm-hero[data-christmas] ~ .hm .hm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 24px;
+  background: #b61633;
+}
+
+.hm-hero[data-christmas] ~ .hm .hm-pill::before,
+.hm-hero[data-christmas] ~ .hm-ticker .ticker-diamond {
+  content: "";
+  width: 15px;
+  height: 15px;
+  flex: none;
+  background: url("/christmas/snowflake.svg") center / contain no-repeat;
+  transform: none;
+}
+
+.hm-hero[data-christmas] ~ .hm-ticker .ticker-track {
+  background: #103f38;
+}
+
+.hm-hero[data-christmas] ~ .hm-ticker .ticker-pattern,
+.hm-hero[data-christmas] ~ .hm-voice::before,
+.hm-hero[data-christmas] ~ .hm-work .hm-work-rope,
+.hm-hero[data-christmas] ~ .audit .audit-top {
+  background: repeating-linear-gradient(125deg, #ba1434 0 12px, #fff8e8 12px 18px,
+    #087558 18px 23px, #fff8e8 23px 29px);
+}
+
+.hm-hero[data-christmas] ~ :is(.hm-intro, .hm-voice) {
+  background: radial-gradient(ellipse at top right, #d2eee4, transparent 70%), #fff5e5;
+}
+
+.hm-hero[data-christmas] ~ .hm-proof {
+  background: radial-gradient(ellipse at top right, #ad2940, transparent 70%), #74142e;
+}
+
+.hm-hero[data-christmas] ~ :is(.hm-intro, .hm-route, .hm-awards, .hm-faq)::after,
+.hm-hero[data-christmas] ~ .hm-work .hm-work-rope::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(36px, 4vw, 54px);
+  background: url("/christmas/lights.svg") repeat-x center top / auto 100%;
+  pointer-events: none;
+}
+
+.hm-hero[data-christmas] ~ .hm-work .hm-work-rope::after {
+  height: 32px;
+}
+
+.hm-hero[data-christmas] ~ .hm .hm-log::after,
+.hm-hero[data-christmas] ~ .audit .audit-copy::after {
+  content: "";
+  position: absolute;
+  top: -20px;
+  right: -10px;
+  width: clamp(54px, 6vw, 86px);
+  aspect-ratio: 3 / 2;
+  background: url("/christmas/holly.svg") center / contain no-repeat;
+  transform: rotate(25deg);
+  pointer-events: none;
+}
+
+.hm-hero[data-christmas] ~ :is(.hm-engines, .hm-news, .hm-voice)::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: var(--hm-gutter);
+  height: calc(var(--hm-pad-y) - 16px);
+  aspect-ratio: 2 / 1;
+  background:
+    url("/christmas/gifts.svg") right bottom / auto 72% no-repeat,
+    url("/christmas/fir.svg") 25% bottom / auto 100% no-repeat;
+  pointer-events: none;
+}
+
+.hm-hero[data-christmas] ~ .hm-voice::after {
+  top: 28px;
+}
+
+.hm-hero[data-christmas] ~ .audit {
+  background: url("/christmas/flurries.svg") center top / 260px auto repeat, #a41635;
+}
+
+/* The shared footer sits outside main. Decorate its roadside only on home. */
+main:has(.hm-hero[data-christmas]) + .site-footer .site-footer-road::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  width: min(30%, 180px);
+  height: 85%;
+  transform: translateX(-50%);
+  background:
+    url("/christmas/gifts.svg") 70% bottom / auto 45% no-repeat,
+    url("/christmas/fir.svg") 35% bottom / auto 100% no-repeat,
+    url("/christmas/fir.svg") 84% bottom / auto 68% no-repeat;
+  pointer-events: none;
+}
+
+/* Reserve the left verge before the truck's scroll animation begins. */
+@media (max-width: 820px) {
+  main:has(.hm-hero[data-christmas]) + .site-footer .site-footer-road {
+    --tree-space: min(24vw, 112px);
+  }
+
+  main:has(.hm-hero[data-christmas]) + .site-footer .site-footer-road::before {
+    left: 0;
+    width: var(--tree-space);
+    height: min(17vw, 68px);
+    transform: none;
+  }
+
+  main:has(.hm-hero[data-christmas]) + .site-footer .site-footer-truck {
+    left: calc(var(--tree-space) + 6px);
+    width: min(34vw, 130px);
+  }
+}
+
+html[data-theme="dark"] main:has(.hm-hero[data-christmas]) + .site-footer .site-footer-road::before,
+html[data-theme="dark"] .hm-hero[data-christmas] ~ .hm::after,
+html[data-theme="dark"] .hm-hero[data-christmas] ~ .hm .hm-log::after,
+html[data-theme="dark"] .hm-hero[data-christmas] ~ .audit .audit-copy::after,
+html[data-theme="dark"] .hm-hero[data-christmas] ~ .hm-work .hm-work-rope::after {
+  filter: var(--theme-day);
+}

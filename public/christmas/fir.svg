@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 178" stroke="#163631" stroke-linejoin="round" stroke-width="3">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#fff"/>
+      <stop offset=".32" stop-color="#ffeb80" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#ffbf27" stop-opacity="0"/>
+    </radialGradient>
+    <g id="glint" stroke="none">
+      <circle r="17" fill="url(#halo)"/>
+      <path fill="#fffef1" d="M0-13 2-2 11 0 2 2 0 13-2 2-11 0-2-2Z"/>
+    </g>
+  </defs>
+  <style>
+    .shine { opacity: .52 }
+    @media (prefers-reduced-motion: no-preference) {
+      .shine { animation: twinkle 2.7s ease-in-out infinite }
+      .second { animation-delay: -1s; animation-duration: 3.2s }
+      .third { animation-delay: -1.8s; animation-duration: 2.4s }
+    }
+    @keyframes twinkle {
+      0%, 52%, 100% { opacity: .08 }
+      23% { opacity: 1 }
+      74% { opacity: .48 }
+    }
+  </style>
+  <ellipse cx="60" cy="169" rx="57" ry="8" fill="#f5fffc" stroke="none"/>
+  <path fill="#975135" d="M51 135H69V167H51Z"/>
+  <path fill="#075343" d="M60 61Q82 111 115 147Q60 163 5 147Q38 111 60 61Z"/>
+  <path fill="#08785c" d="M60 39Q75 78 105 110Q60 127 15 110Q45 78 60 39Z"/>
+  <path fill="#11936a" d="M60 14Q74 49 94 73Q60 88 26 73Q48 45 60 14Z"/>
+  <path fill="#fffdf3" stroke="none" d="M60 20L43 51 56 45 63 52 66 43 75 49Z"/>
+  <path d="M32 67Q68 74 81 54M29 94Q47 112 99 105M15 137Q74 144 92 121" fill="none" stroke="#ffce55" stroke-width="4"/>
+  <g fill="#ed2540" stroke-width="2">
+    <circle cx="55" cy="70" r="6"/>
+    <circle cx="81" cy="106" r="7"/>
+    <circle cx="36" cy="139" r="7"/>
+  </g>
+  <g fill="#fff6c3" stroke="none">
+    <circle cx="74" cy="63" r="4"/>
+    <circle cx="47" cy="105" r="4"/>
+    <circle cx="82" cy="130" r="5"/>
+    <circle cx="60" cy="137" r="4"/>
+  </g>
+  <path d="M60 2 65 13 78 15 69 24 71 36 60 30 49 36 51 24 42 15 55 13Z" fill="#ffcb38"/>
+  <g class="shine">
+    <use href="#glint" x="74" y="63"/>
+    <use href="#glint" x="60" y="137"/>
+  </g>
+  <g class="shine second">
+    <use href="#glint" x="47" y="105"/>
+    <use href="#glint" x="82" y="130"/>
+  </g>
+  <g class="shine third">
+    <use href="#glint" transform="translate(60 19) scale(1.4)"/>
+    <use href="#glint" transform="translate(34 137) scale(.7)"/>
+    <use href="#glint" transform="translate(79 104) scale(.65)"/>
+  </g>
+</svg>

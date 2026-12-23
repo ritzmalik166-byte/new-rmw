@@ -1,3 +1,4 @@
+import type { ReactElement } from "react";
 import { preload } from "react-dom";
 import { cn } from "@/lib/cn";
 
@@ -34,7 +35,7 @@ type Props = {
   /** Rendered width of the full-size truck, so the browser can pick a smaller file. */
   sizes?: string;
   /** Seat a driver behind the cab window. */
-  driver?: boolean;
+  driver?: boolean | ReactElement;
 };
 
 const TRUCK_SRCSET =
@@ -90,7 +91,7 @@ export function RealTruck({
       {driver && (
         <span className="real-truck-cab" data-pose="idle">
           <span className="real-truck-driver">
-            {DRIVER_POSES.map((pose) => (
+            {driver !== true ? driver : DRIVER_POSES.map((pose) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 key={pose}

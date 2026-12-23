@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="60" viewBox="0 0 320 60" stroke="#112f2b" stroke-width="2.5">
+  <defs>
+    <g id="light"><path d="M0 0v6"/><ellipse cy="12" rx="5" ry="8"/><path d="M-1 9v3" stroke="#fff" stroke-linecap="round"/></g>
+  </defs>
+  <path d="M0 3Q160 65 320 3" fill="none"/>
+  <use href="#light" x="0" y="3" fill="#ffbf31"/>
+  <use href="#light" x="40" y="17" fill="#f52e4a"/>
+  <use href="#light" x="80" y="26" fill="#ffcb42"/>
+  <use href="#light" x="120" y="32" fill="#39cb91"/>
+  <use href="#light" x="160" y="34" fill="#fff4bd"/>
+  <use href="#light" x="200" y="32" fill="#f52e4a"/>
+  <use href="#light" x="240" y="26" fill="#ffcb42"/>
+  <use href="#light" x="280" y="17" fill="#39cb91"/>
+  <use href="#light" x="320" y="3" fill="#ffbf31"/>
+</svg>

@@ -1,3 +1,5 @@
+export const CHRISTMAS_THEME = true;
+
 export const DIWALI_THEME = false;
 
 /* Until this moment (end of 9 Nov 2026, IST) the site opens in dark mode, where the

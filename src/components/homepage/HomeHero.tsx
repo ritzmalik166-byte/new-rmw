@@ -2,13 +2,14 @@
 
 import { useGSAP } from "@gsap/react";
 import { useEffect, useRef, type ReactNode } from "react";
+import { ChristmasRoadside, ChristmasSky, GiftCargo, SantaDriver, SantaHat } from "@/components/festive/ChristmasHero";
 import { DiwaliHeroDecor, DiwaliNight, DiwaliTruckLights } from "@/components/festive/DiwaliHero";
 import { DiwaliStreet } from "@/components/festive/DiwaliStreet";
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import { useMotion } from "@/components/providers/MotionProvider";
 import { NightSky } from "@/components/ui/NightSky";
 import { type DriverPose, REAL_TRUCK, RealTruck } from "@/components/ui/RealTruck";
-import { DIWALI_THEME } from "@/config/festive";
+import { CHRISTMAS_THEME, DIWALI_THEME } from "@/config/festive";
 import { gsap, registerGsap } from "@/lib/gsap";
 
 registerGsap();
@@ -60,6 +61,16 @@ const SLOTS_SMALL: Slot[] = [
   { x: 76, lift: 38, rot: 4 },
 ];
 
+const GIFT_SLOTS: Slot[] = [
+  { x: 41, lift: 10, rot: -5 },
+  { x: 64, lift: 72, rot: 4 },
+  { x: 86, lift: 10, rot: -4 },
+];
+const GIFT_SLOTS_SMALL: Slot[] = [
+  { x: 40, lift: 8, rot: -4 },
+  { x: 76, lift: 58, rot: 3 },
+];
+
 /* Far enough to clear the line mask, which has extra headroom for Devanagari matras. */
 const LINE_OFF = 145;
 const HOLD = 4.2;
@@ -76,7 +87,7 @@ export function HomeHero() {
   /* Park the festive layers while the hero is off screen so scrolling stays smooth. */
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || !DIWALI_THEME) return;
+    if (!root || !(DIWALI_THEME || CHRISTMAS_THEME)) return;
     const io = new IntersectionObserver(([entry]) => root.toggleAttribute("data-offscreen", !entry.isIntersecting));
     io.observe(root);
     return () => io.disconnect();
@@ -97,11 +108,23 @@ export function HomeHero() {
       const rig = q(".hm-hero-rig")[0] as HTMLElement | undefined;
       const truck = q(".real-truck")[0] as HTMLElement | undefined;
       const cab = q(".real-truck-cab")[0] as HTMLElement | undefined;
-      const driver = q(".real-truck-driver")[0] as HTMLElement | undefined;
+      const driver = cab?.querySelector("[data-driver-head]") ?? cab?.querySelector(".real-truck-driver");
       if (!stage || !rig || !truck || !heads.length) return;
 
       const linesOf = (i: number) => heads[i].querySelectorAll("[data-hero-line]");
-      const slots = window.matchMedia("(max-width: 640px)").matches ? SLOTS_SMALL : SLOTS;
+      const compact = truck.offsetWidth < 470;
+      const lids = root.querySelectorAll<SVGGElement>("[data-gift-lid]");
+      const slots = CHRISTMAS_THEME
+        ? (compact ? GIFT_SLOTS_SMALL : GIFT_SLOTS)
+        : (window.matchMedia("(max-width: 640px)").matches ? SLOTS_SMALL : SLOTS);
+
+      // Cycle independently of the ten services so every box gets a turn.
+      const gifts = Array.from(lids, (lid) => ({ lid, box: lid.ownerSVGElement! }))
+        .sort((a, b) => parseFloat(a.box.style.left) - parseFloat(b.box.style.left));
+      const groups = slots.map((_, i) => ({
+        boxes: gifts.slice(Math.floor(i * gifts.length / slots.length), Math.floor((i + 1) * gifts.length / slots.length)),
+        next: 0,
+      }));
 
       const seat = (sticker: HTMLElement, slot: Slot, index: number) => {
         sticker.style.left = `${slot.x}%`;
@@ -223,6 +246,27 @@ export function HomeHero() {
         nextCargo = (nextCargo + 1) % stickers.length;
         riding[slotIndex] = sticker;
         gsap.killTweensOf(sticker);
+        const group = groups[slotIndex];
+        if (group.boxes.length) {
+          const { lid, box } = group.boxes[group.next];
+          group.next = (group.next + 1) % group.boxes.length;
+          seat(sticker, slot, index);
+          // Start at this parcel’s opening, including its height in the pile.
+          const bounds = box.getBoundingClientRect();
+          const roof = rig.getBoundingClientRect();
+          const offset = bounds.left + bounds.width / 2 - roof.left - roof.width * slot.x / 100;
+          const rise = bounds.top + bounds.height * .42 - roof.top
+            + parseFloat(getComputedStyle(sticker).bottom) - rig.offsetHeight + sticker.offsetHeight / 2;
+          gsap.timeline({ delay })
+            .to(lid, { yPercent: -85, rotation: -32, transformOrigin: "10% 100%", duration: .22, ease: "power2.out" })
+            .fromTo(sticker,
+              { autoAlpha: 0, x: offset, y: rise, scale: .08, rotation: -12 },
+              { autoAlpha: 1, x: 0, y: 0, scale: 1, rotation: slot.rot, duration: .85, ease: "back.out(1.45)" },
+              .12,
+            )
+            .to(lid, { yPercent: 0, rotation: 0, duration: .4, ease: "bounce.out" }, .46);
+          return;
+        }
         gsap.fromTo(
           sticker,
           { autoAlpha: 0, x: 0, y: -110, rotation: slot.rot - 28, scale: 0.7 },
@@ -240,6 +284,10 @@ export function HomeHero() {
       };
       const unload = (sticker: HTMLElement) => {
         gsap.killTweensOf(sticker);
+        if (CHRISTMAS_THEME) {
+          gsap.to(sticker, { autoAlpha: 0, y: -24, scale: .75, duration: .28, ease: "power2.in" });
+          return;
+        }
         gsap.to(sticker, {
           x: () => rig.offsetWidth * 0.32,
           y: -70,
@@ -311,6 +359,7 @@ export function HomeHero() {
         call?.kill();
         swapCall?.kill();
         gsap.killTweensOf(stickers);
+        if (lids.length) gsap.killTweensOf(lids);
         gsap.killTweensOf(lights);
         driverCalls.forEach((c) => c.kill());
         if (driver) gsap.killTweensOf(driver);
@@ -327,15 +376,17 @@ export function HomeHero() {
       ref={rootRef}
       className="hm hm-hero"
       aria-labelledby="hm-hero-title"
+      data-christmas={CHRISTMAS_THEME || undefined}
       data-diwali={DIWALI_THEME || undefined}
     >
       <NightSky />
+      {CHRISTMAS_THEME && <ChristmasSky />}
       {DIWALI_THEME && <DiwaliNight />}
       {DIWALI_THEME && <DiwaliHeroDecor />}
       <div className="hm-wrap hm-hero-inner">
         <div className="hm-hero-copy">
           <p data-hero-fade className="hm-kicker">
-            <span className="hm-pill">On the road since 2008</span>
+            <span className="hm-pill">{CHRISTMAS_THEME ? "Merry Christmas!" : "On the road since 2008"}</span>
             <span className="hm-hindi" lang="hi">
               सवारी तैयार है
             </span>
@@ -389,6 +440,7 @@ export function HomeHero() {
       </div>
 
       <div className="hm-hero-stage" aria-hidden>
+        {CHRISTMAS_THEME && <ChristmasRoadside />}
         {DIWALI_THEME && <DiwaliStreet />}
         <span className="hm-hero-verge" />
         <span className="hm-hero-road">
@@ -403,12 +455,14 @@ export function HomeHero() {
             <i />
             <i />
           </span>
+          {CHRISTMAS_THEME && <GiftCargo />}
           <RealTruck
             className="hm-hero-truck"
             priority
-            driver
+            driver={CHRISTMAS_THEME ? <SantaDriver /> : true}
             sizes="(max-width: 1099px) min(90vw, 700px, 50vh), clamp(360px, min(42vw, 74vh), 640px)"
           />
+          {CHRISTMAS_THEME && <SantaHat />}
           {DIWALI_THEME && <DiwaliTruckLights />}
           <span className="hm-hero-light is-lamp" />
           {CARGO.map((item) => (
