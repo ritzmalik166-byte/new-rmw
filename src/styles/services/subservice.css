@@ -1523,7 +1523,7 @@
 /* Keep the print service heading balanced across two lines. */
 @media (min-width: 641px) {
   .sd-why:is([data-service="print-advertising"], [data-service="news-paper"]) .hm-title {
-    font-size: clamp(32px, 3.5vw, 56px);
+    font-size: clamp(32PX, 3.5vw, 48PX);
   }
 
   .sd-why:is([data-service="print-advertising"], [data-service="news-paper"]) .hm-line {
@@ -1674,7 +1674,7 @@
   margin-top: 18px;
   color: var(--sd-tone);
   font-family: var(--hm-serif);
-  font-size: clamp(40px, 3.6vw, 54px);
+  font-size: clamp(40PX, 3.6vw, 48PX);
   font-weight: 700;
   line-height: 1;
 }

@@ -91,7 +91,7 @@
   margin: 0;
   color: var(--hm-yellow);
   font-family: var(--hm-serif);
-  font-size: clamp(44px, 4.4vw, 60px);
+  font-size: clamp(44PX, 4.4vw, 48PX);
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;

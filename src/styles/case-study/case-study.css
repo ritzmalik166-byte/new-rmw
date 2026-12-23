@@ -37,7 +37,7 @@
 }
 
 .cs-hero .hm-title {
-  font-size: clamp(40px, 4.4vw, 64px);
+  font-size: clamp(40PX, 4.4vw, 48PX);
 }
 
 .cs-hero-stats {

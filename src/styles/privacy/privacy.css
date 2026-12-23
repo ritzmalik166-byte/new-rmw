@@ -60,7 +60,7 @@
   margin: 0;
   color: var(--pv-navy);
   font-family: var(--pv-serif);
-  font-size: clamp(38px, 5.4vw, 72px);
+  font-size: clamp(38PX, 5.4vw, 48PX);
   font-weight: 700;
   line-height: 1;
 }

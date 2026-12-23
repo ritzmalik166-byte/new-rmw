@@ -28,7 +28,7 @@
   color: #12141c;
   font-family: var(--font-quattrocento), Quattrocento, Georgia, serif;
   font-weight: 700;
-  font-size: clamp(40px, 4vw, 56px);
+  font-size: clamp(40PX, 4vw, 48PX);
   line-height: 1.05;
 }
 

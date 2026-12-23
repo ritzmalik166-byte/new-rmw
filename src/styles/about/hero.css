@@ -78,7 +78,7 @@
   font-family: var(--font-quattrocento), Quattrocento, Georgia, serif;
   font-weight: 700;
   font-style: normal;
-  font-size: clamp(26px, 4.2cqi, 50px);
+  font-size: clamp(26PX, 4.2cqi, 48PX);
   line-height: 1.18;
   letter-spacing: 0;
   text-transform: uppercase;

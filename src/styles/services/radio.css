@@ -45,7 +45,7 @@
   margin: 12px 0 0;
   font-family: var(--font-quattrocento), Quattrocento, Georgia, serif;
   font-weight: 700;
-  font-size: clamp(36px, 3.6vw, 52px);
+  font-size: clamp(36PX, 3.6vw, 48PX);
   line-height: 1.12;
   letter-spacing: -0.3px;
 }

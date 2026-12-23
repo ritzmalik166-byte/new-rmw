@@ -70,7 +70,7 @@
 }
 
 .pf-hero .hm-title {
-  font-size: clamp(40px, 4.4vw, 64px);
+  font-size: clamp(40PX, 4.4vw, 48PX);
 }
 
 .pf-hero-chips {
@@ -112,7 +112,7 @@
   margin: 18px 0;
   color: var(--hm-navy);
   font-family: var(--hm-serif);
-  font-size: clamp(42px, 6vw, 76px);
+  font-size: clamp(42PX, 6vw, 48PX);
   line-height: 0.98;
 }
 
@@ -1034,7 +1034,7 @@
   margin: 0;
   color: var(--hm-navy);
   font-family: var(--hm-serif);
-  font-size: clamp(48px, 5.4vw, 80px);
+  font-size: clamp(48PX, 5.4vw, 48PX);
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -1291,7 +1291,7 @@
   }
 
   .pf-stat dd {
-    font-size: clamp(40px, 12vw, 52px);
+    font-size: clamp(40PX, 12vw, 48PX);
   }
 
   .pf-stat dt {

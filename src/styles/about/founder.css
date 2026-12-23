@@ -151,7 +151,7 @@
   color: #ffffff;
   font-family: var(--font-quattrocento), Quattrocento, Georgia, serif;
   font-weight: 700;
-  font-size: clamp(30px, min(6.2vh, 3.8vw), 56px);
+  font-size: clamp(30PX, min(6.2vh, 3.8vw), 48PX);
   line-height: 1;
   letter-spacing: 0;
   text-transform: uppercase;

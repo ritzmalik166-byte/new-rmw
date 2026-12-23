@@ -68,7 +68,7 @@
   margin: 0;
   color: var(--svch-navy);
   font-family: var(--font-quattrocento), Quattrocento, Georgia, serif;
-  font-size: clamp(40px, 4.4vw, 64px);
+  font-size: clamp(40PX, 4.4vw, 48PX);
   font-weight: 700;
   line-height: 1.04;
   letter-spacing: 0.005em;
@@ -96,7 +96,7 @@
   }
 
   .svch-title {
-    font-size: min(var(--service-heading-size), 8.8cqi);
+    font-size: min(clamp(40PX, 4.4vw, 48PX), 8.8cqi);
   }
 
   .svch-line-inner {

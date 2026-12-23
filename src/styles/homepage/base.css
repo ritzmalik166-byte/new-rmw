@@ -86,7 +86,7 @@
   margin: 0;
   color: var(--hm-navy);
   font-family: var(--hm-serif);
-  font-size: clamp(36px, 4.4vw, 60px);
+  font-size: clamp(36PX, 4.4vw, 48PX);
   font-weight: 700;
   line-height: 1.04;
   letter-spacing: 0.005em;
@@ -278,7 +278,7 @@
 
 @media (min-width: 721px) and (max-width: 980px) {
   .hm-title {
-    font-size: clamp(40px, 5.4vw, 52px);
+    font-size: clamp(40PX, 5.4vw, 48PX);
   }
 }
 

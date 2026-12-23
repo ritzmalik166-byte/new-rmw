@@ -16,7 +16,7 @@
   margin: 0;
   color: var(--bh-navy);
   font-family: var(--font-quattrocento), Quattrocento, Georgia, serif;
-  font-size: clamp(44px, 5.2vw, 72px);
+  font-size: clamp(44PX, 5.2vw, 48PX);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.03em;

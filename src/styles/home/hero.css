@@ -55,7 +55,7 @@
   font-family: var(--font-quicksand), Quicksand, sans-serif;
   font-weight: 700;
   font-style: normal;
-  font-size: 58px;
+  font-size: 48PX;
   line-height: 1.08;
   letter-spacing: 0;
   vertical-align: middle;
@@ -103,7 +103,7 @@
     width: auto;
     min-height: 0;
     height: auto;
-    font-size: clamp(1.85rem, 8.5vw, 58px);
+    font-size: clamp(1.85rem, 8.5vw, 48PX);
     line-height: 1.1;
   }
 

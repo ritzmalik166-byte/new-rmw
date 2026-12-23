@@ -60,7 +60,7 @@
   color: #0c1322;
   font-family: var(--font-quattrocento), Quattrocento, Georgia, serif;
   font-weight: 700;
-  font-size: var(--service-heading-size);
+  font-size: 48PX;
   line-height: 52px;
   letter-spacing: -0.5px;
 }

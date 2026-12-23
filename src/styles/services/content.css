@@ -36,7 +36,7 @@
   font-family: var(--font-quattrocento), Quattrocento, Georgia, serif;
   font-weight: 700;
   font-style: normal;
-  font-size: var(--service-heading-size);
+  font-size: 48PX;
   line-height: 105%;
   letter-spacing: 0;
 }

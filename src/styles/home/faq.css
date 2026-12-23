@@ -28,7 +28,7 @@
   margin: 0;
   font-family: var(--font-quattrocento), Georgia, serif;
   font-weight: 700;
-  font-size: clamp(44px, 5.1vw, 62px);
+  font-size: clamp(44PX, 5.1vw, 48PX);
   line-height: 0.96;
   letter-spacing: -0.03em;
   text-transform: uppercase;

@@ -25,7 +25,7 @@
 
 .gl-hero .hm-title {
   max-width: 640px;
-  font-size: clamp(40px, 5vw, 66px);
+  font-size: clamp(40PX, 5vw, 48PX);
   font-weight: 600;
   line-height: 1.04;
 }
@@ -115,7 +115,7 @@
 }
 
 .gl-head .hm-title {
-  font-size: clamp(42px, 5.2vw, 70px);
+  font-size: clamp(42PX, 5.2vw, 48PX);
 }
 
 .gl-intro {
@@ -438,7 +438,7 @@
 @media (max-width: 760px) {
   .gl-hero-inner,
   .gl-head { grid-template-columns: 1fr; }
-  .gl-hero .hm-title { font-size: clamp(36px, 10vw, 48px); }
+  .gl-hero .hm-title { font-size: clamp(36PX, 10vw, 48PX); }
   .gl-hero-stack { width: min(100%, 420px); margin: 8px auto 0; }
   .gl-card { grid-column: span 6; }
   .gl-card.is-featured { grid-column: span 12; }

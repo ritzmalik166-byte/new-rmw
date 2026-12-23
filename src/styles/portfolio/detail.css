@@ -21,7 +21,7 @@
 }
 
 .pfd-hero .hm-title.is-line-locked {
-  font-size: min(clamp(40px, 4.4vw, 64px), calc(100cqi / (var(--title-chars, 24) * 0.5)));
+  font-size: min(clamp(40PX, 4.4vw, 48PX), calc(100cqi / (var(--title-chars, 24) * 0.5)));
 }
 
 .pfd-tagline {
