@@ -8,7 +8,12 @@ import { cn } from "@/lib/cn";
 import { getServiceCreatives } from "@/lib/service-creatives";
 import type { ServiceDetail } from "@/lib/services-data";
 
-export function ServiceHero({ service }: { service: ServiceDetail }) {
+export type ServiceHeroData = Pick<
+  ServiceDetail,
+  "slug" | "name" | "uppercaseName" | "engine" | "engineCategory" | "heroTitle" | "tagline" | "truckArt"
+>;
+
+export function ServiceHero({ service }: { service: ServiceHeroData }) {
   const rootRef = useRef<HTMLElement>(null);
   useHomeReveal(rootRef, "top 90%");
   useFitTitle(rootRef, "#sd-hero-title");

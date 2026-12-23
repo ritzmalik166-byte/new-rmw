@@ -82,13 +82,86 @@ export default async function SubServicePage({
   }
 
   const relatedServices = getRelatedServices(service.slug, 3);
-  const layout = getServiceLayout(service);
+  const subServices = getSubServices(service.slug);
+  const boardFromCapabilities = service.capabilities.some((cap) => cap.subService || cap.details);
+  const boardFromSubs = !boardFromCapabilities && subServices.length >= 3;
+  const layout = getServiceLayout(
+    service,
+    boardFromSubs ? subServices.length : service.capabilities.length,
+  );
 
   return (
     <article className="sd-page">
-      <ServiceHero service={service} />
-      <ServiceRouteSection service={service} subServices={getSubServices(service.slug)} />
-      <ServiceLowerSections service={service} relatedServices={relatedServices} />
+      <ServiceHero
+        service={{
+          slug: service.slug,
+          name: service.name,
+          uppercaseName: service.uppercaseName,
+          engine: service.engine,
+          engineCategory: service.engineCategory,
+          heroTitle: service.heroTitle,
+          tagline: service.tagline,
+          truckArt: service.truckArt,
+        }}
+      />
+      <ServiceRouteSection
+        service={{
+          slug: service.slug,
+          name: service.name,
+          heading: service.heading,
+          problemHeading: service.problemHeading,
+          shortDescription: service.shortDescription,
+          definitionLabel: service.definitionLabel,
+          definitionText: service.definitionText,
+          capabilities: service.capabilities,
+        }}
+        subServices={subServices.map((sub) => ({
+          service: sub.service,
+          slug: sub.slug,
+          name: sub.name,
+          intro: sub.intro,
+          sectionTitles: sub.sections.map((section) => section.title),
+        }))}
+        layout={{
+          problemSummary: layout.problemSummary,
+          problemFlags: layout.problemFlags,
+          planKicker: layout.planKicker,
+          planTitle: layout.planTitle,
+          planHeading: layout.planHeading,
+          planLede: layout.planLede,
+          planClosing: layout.planClosing,
+          planCta: layout.planCta,
+          queryLede: layout.queryLede,
+          requirementsSign: layout.requirementsSign,
+        }}
+      />
+      <ServiceLowerSections
+        service={{
+          slug: service.slug,
+          name: service.name,
+          process: service.process.slice(0, 4),
+          stats: service.stats,
+        }}
+        layout={{
+          wallKicker: layout.wallKicker,
+          wallTitle: layout.wallTitle,
+          wallHiddenHeading: layout.wallHiddenHeading,
+          wallLede: layout.wallLede,
+          processTitle: layout.processTitle,
+          intentKicker: layout.intentKicker,
+          intentTitle: layout.intentTitle,
+          intentPoints: layout.intentPoints,
+          intentTape: layout.intentTape,
+          proofTitle: layout.proofTitle,
+          proofHiddenHeading: layout.proofHiddenHeading,
+          proofDisclaimer: layout.proofDisclaimer,
+          hideProof: layout.hideProof,
+        }}
+        relatedServices={relatedServices.map((related) => ({
+          slug: related.slug,
+          name: related.name,
+        }))}
+      />
       <HomeFaq
         id="service-faq"
         kicker="KM 07"

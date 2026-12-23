@@ -19,7 +19,9 @@ const pad = (value: number) => String(value).padStart(2, "0");
 const PARALLAX_SHIFT = 6;
 const PARALLAX_SCALE = 1.15;
 
-export function SubServiceRoute({ sub }: { sub: SubService }) {
+export type SubServiceRouteData = Pick<SubService, "name" | "sections">;
+
+export function SubServiceRoute({ sub }: { sub: SubServiceRouteData }) {
   const rootRef = useRef<HTMLElement>(null);
   const { ready, reduced } = useMotion();
   useHomeReveal(rootRef);

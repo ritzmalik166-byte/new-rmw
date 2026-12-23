@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import { cn } from "@/lib/cn";
 import {
@@ -11,26 +11,40 @@ import {
 } from "@/lib/consent";
 
 const SHOW_AFTER_MS = 1200;
+const CLOSE_UNMOUNT_MS = 850;
 
 export function CookieConsent() {
+  const [rendered, setRendered] = useState(false);
   const [open, setOpen] = useState(false);
+  const rafRef = useRef(0);
+  const hideRef = useRef(0);
 
   useEffect(() => {
-    const timer = readCookieConsent()
-      ? 0
-      : window.setTimeout(() => setOpen(true), SHOW_AFTER_MS);
-    const reopen = () => setOpen(true);
-    window.addEventListener(CONSENT_OPEN_EVENT, reopen);
+    const show = () => {
+      window.clearTimeout(hideRef.current);
+      setRendered(true);
+      window.cancelAnimationFrame(rafRef.current);
+      rafRef.current = window.requestAnimationFrame(() => setOpen(true));
+    };
+
+    const timer = readCookieConsent() ? 0 : window.setTimeout(show, SHOW_AFTER_MS);
+    window.addEventListener(CONSENT_OPEN_EVENT, show);
     return () => {
       window.clearTimeout(timer);
-      window.removeEventListener(CONSENT_OPEN_EVENT, reopen);
+      window.clearTimeout(hideRef.current);
+      window.cancelAnimationFrame(rafRef.current);
+      window.removeEventListener(CONSENT_OPEN_EVENT, show);
     };
   }, []);
 
   const choose = (choice: Choice) => {
     saveCookieConsent(choice);
     setOpen(false);
+    window.clearTimeout(hideRef.current);
+    hideRef.current = window.setTimeout(() => setRendered(false), CLOSE_UNMOUNT_MS);
   };
+
+  if (!rendered) return null;
 
   return (
     <section

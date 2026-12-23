@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useMotion } from "@/components/providers/MotionProvider";
 import { cn } from "@/lib/cn";
 
@@ -26,6 +26,7 @@ function usePeek(total: number, tickMs: number) {
   const [open, setOpen] = useState(false);
   const [opened, setOpened] = useState(false);
   const [tick, setTick] = useState(0);
+  const rafRef = useRef(0);
 
   useEffect(() => {
     if (!open || reduced) return;
@@ -41,13 +42,24 @@ function usePeek(total: number, tickMs: number) {
     return () => window.clearInterval(id);
   }, [open, reduced, total, tickMs]);
 
+  useEffect(() => () => window.cancelAnimationFrame(rafRef.current), []);
+
   const show = () => {
     if (open) return;
     setTick(0);
+    if (!opened) {
+      // Mount popover markup only after first interaction, then flip `.is-open` on next frame so CSS transitions run.
+      setOpened(true);
+      window.cancelAnimationFrame(rafRef.current);
+      rafRef.current = window.requestAnimationFrame(() => setOpen(true));
+      return;
+    }
     setOpen(true);
-    setOpened(true);
   };
-  const hide = () => setOpen(false);
+  const hide = () => {
+    window.cancelAnimationFrame(rafRef.current);
+    setOpen(false);
+  };
   const handlers = { onMouseEnter: show, onMouseLeave: hide, onFocus: show, onBlur: hide };
 
   return { open, opened, tick: reduced ? total : tick, handlers };
@@ -71,7 +83,7 @@ export function DialNumber({ phone }: { phone: string }) {
   const digits = phone.replace(/\s/g, "");
   // Two ticks per digit: press, then release.
   const total = digits.length * 2 + 4;
-  const { open, tick, handlers } = usePeek(total, DIAL_TICK_MS);
+  const { open, opened, tick, handlers } = usePeek(total, DIAL_TICK_MS);
   const typedCount = Math.min(digits.length, Math.ceil(tick / 2));
   const pressing = tick % 2 === 1 && tick <= digits.length * 2;
   const current = digits[typedCount - 1];
@@ -83,56 +95,58 @@ export function DialNumber({ phone }: { phone: string }) {
       <a href={`tel:${digits}`} className="fc-value">
         {phone}
       </a>
-      <span className="fc-pop is-phone" aria-hidden>
-        <span className={cn("fc-phone", calling && "is-calling")}>
-          <span className="fc-phone-screen">
-            <span className="fc-phone-status">
-              <span>9:41</span>
-              <span className="fc-phone-island" />
-              <span className="fc-phone-signal">
-                <i />
-                <i />
-                <i />
-                <i />
-              </span>
-            </span>
-            <span className="fc-phone-caller">
-              <span className="fc-phone-avatar" aria-hidden>
-                Ritz
-                <br />
-                Media
-                <br />
-                World
-              </span>
-              <span className="fc-phone-state">{calling ? "Calling…" : "Dialling"}</span>
-              <span className="fc-phone-number">
-                {revealDigits(phone, typedCount)}
-                {!calling ? <i className="fc-caret" /> : null}
-              </span>
-              <span className="fc-phone-who">Ritz Media World · Noida</span>
-            </span>
-            <span className="fc-phone-keys">
-              {KEYS.map((key) => (
-                <span key={key} className={cn("fc-key", pressedKey === key && "is-pressed")}>
-                  {key}
-                  {KEY_LETTERS[key] ? <small>{KEY_LETTERS[key]}</small> : null}
+      {opened ? (
+        <span className="fc-pop is-phone" aria-hidden>
+          <span className={cn("fc-phone", calling && "is-calling")}>
+            <span className="fc-phone-screen">
+              <span className="fc-phone-status">
+                <span>9:41</span>
+                <span className="fc-phone-island" />
+                <span className="fc-phone-signal">
+                  <i />
+                  <i />
+                  <i />
+                  <i />
                 </span>
-              ))}
+              </span>
+              <span className="fc-phone-caller">
+                <span className="fc-phone-avatar" aria-hidden>
+                  Ritz
+                  <br />
+                  Media
+                  <br />
+                  World
+                </span>
+                <span className="fc-phone-state">{calling ? "Calling…" : "Dialling"}</span>
+                <span className="fc-phone-number">
+                  {revealDigits(phone, typedCount)}
+                  {!calling ? <i className="fc-caret" /> : null}
+                </span>
+                <span className="fc-phone-who">Ritz Media World · Noida</span>
+              </span>
+              <span className="fc-phone-keys">
+                {KEYS.map((key) => (
+                  <span key={key} className={cn("fc-key", pressedKey === key && "is-pressed")}>
+                    {key}
+                    {KEY_LETTERS[key] ? <small>{KEY_LETTERS[key]}</small> : null}
+                  </span>
+                ))}
+              </span>
+              <span className={cn("fc-phone-call", calling && "is-ringing")}>
+                <PhoneGlyph />
+              </span>
+              <span className="fc-phone-home" />
             </span>
-            <span className={cn("fc-phone-call", calling && "is-ringing")}>
-              <PhoneGlyph />
-            </span>
-            <span className="fc-phone-home" />
           </span>
         </span>
-      </span>
+      ) : null}
     </span>
   );
 }
 
 export function TypeEmail({ email }: { email: string }) {
   const total = email.length + MAIL_SUBJECT.length + 6;
-  const { open, tick, handlers } = usePeek(total, TYPE_TICK_MS);
+  const { open, opened, tick, handlers } = usePeek(total, TYPE_TICK_MS);
   const to = email.slice(0, tick);
   const subject = MAIL_SUBJECT.slice(0, Math.max(0, tick - email.length - 2));
   const typingTo = tick < email.length;
@@ -144,39 +158,41 @@ export function TypeEmail({ email }: { email: string }) {
       <a href={`mailto:${email}`} className="fc-value">
         {email}
       </a>
-      <span className="fc-pop is-mail" aria-hidden>
-        <span className="fc-mail">
-          <span className="fc-mail-bar">
-            <i />
-            <i />
-            <i />
-            <b>New chitthi</b>
-          </span>
-          <span className="fc-mail-field">
-            <span>To</span>
-            <span className="fc-mail-typed">
-              {to}
-              {typingTo ? <i className="fc-caret" /> : null}
+      {opened ? (
+        <span className="fc-pop is-mail" aria-hidden>
+          <span className="fc-mail">
+            <span className="fc-mail-bar">
+              <i />
+              <i />
+              <i />
+              <b>New chitthi</b>
             </span>
-          </span>
-          <span className="fc-mail-field">
-            <span>Subject</span>
-            <span className="fc-mail-typed">
-              {subject}
-              {typingSubject ? <i className="fc-caret" /> : null}
+            <span className="fc-mail-field">
+              <span>To</span>
+              <span className="fc-mail-typed">
+                {to}
+                {typingTo ? <i className="fc-caret" /> : null}
+              </span>
             </span>
-          </span>
-          <span className="fc-mail-body">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className={cn("fc-mail-send", ready && "is-ready")}>
-            Send
-            <PlaneGlyph />
+            <span className="fc-mail-field">
+              <span>Subject</span>
+              <span className="fc-mail-typed">
+                {subject}
+                {typingSubject ? <i className="fc-caret" /> : null}
+              </span>
+            </span>
+            <span className="fc-mail-body">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className={cn("fc-mail-send", ready && "is-ready")}>
+              Send
+              <PlaneGlyph />
+            </span>
           </span>
         </span>
-      </span>
+      ) : null}
     </span>
   );
 }
@@ -190,27 +206,27 @@ export function MapPeek({ address, query }: { address: string; query: string }) 
       <a href={search} target="_blank" rel="noopener noreferrer" className="fc-value is-address">
         {address}
       </a>
-      <span className="fc-pop is-map">
-        <span className="fc-map">
-          <span className="fc-map-bar">
-            <MapPinGlyph />
-            Corporate Park · Sector 142, Noida
-          </span>
-          <span className="fc-map-frame">
-            {opened ? (
+      {opened ? (
+        <span className="fc-pop is-map">
+          <span className="fc-map">
+            <span className="fc-map-bar">
+              <MapPinGlyph />
+              Corporate Park · Sector 142, Noida
+            </span>
+            <span className="fc-map-frame">
               <iframe
                 title="Ritz Media World on Google Maps"
                 src={`https://www.google.com/maps?q=${encodeURIComponent(query)}&z=16&output=embed`}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
-            ) : null}
+            </span>
+            <a href={search} target="_blank" rel="noopener noreferrer" className="fc-map-open" tabIndex={open ? 0 : -1}>
+              Open in Google Maps ↗
+            </a>
           </span>
-          <a href={search} target="_blank" rel="noopener noreferrer" className="fc-map-open" tabIndex={open ? 0 : -1}>
-            Open in Google Maps ↗
-          </a>
         </span>
-      </span>
+      ) : null}
     </span>
   );
 }

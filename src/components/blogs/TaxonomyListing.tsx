@@ -14,7 +14,7 @@ type TaxonomyListingProps = {
 
 export function TaxonomyListing({ kind, title, parent, posts, count, children }: TaxonomyListingProps) {
   return (
-    <main className="hm blog-archive" aria-labelledby="taxonomy-title">
+    <div className="hm blog-archive">
       <div className="blog-archive-inner">
         <nav className="sd-crumbs" aria-label="Breadcrumb">
           <ol>
@@ -63,6 +63,6 @@ export function TaxonomyListing({ kind, title, parent, posts, count, children }:
           {children}
         </section>
       </div>
-    </main>
+    </div>
   );
 }

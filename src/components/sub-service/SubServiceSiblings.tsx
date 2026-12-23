@@ -10,7 +10,13 @@ import { subServiceHref, type SubService } from "@/lib/sub-services-data";
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
-type Props = { service: ServiceDetail; current: SubService; siblings: SubService[] };
+export type SubServiceSiblingItem = Pick<SubService, "service" | "slug" | "name" | "cover">;
+
+type Props = {
+  service: Pick<ServiceDetail, "slug" | "name">;
+  current: Pick<SubService, "slug">;
+  siblings: SubServiceSiblingItem[];
+};
 
 export function SubServiceSiblings({ service, current, siblings }: Props) {
   const rootRef = useRef<HTMLElement>(null);

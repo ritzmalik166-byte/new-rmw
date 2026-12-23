@@ -67,9 +67,30 @@ export default async function SubServiceDetailPage({ params }: { params: Params 
 
   return (
     <article className="sd-page ssd-page">
-      <SubServiceHero service={service} sub={sub} stop={siblings.indexOf(sub) + 1} total={siblings.length} />
-      <SubServiceRoute sub={sub} />
-      <SubServiceSiblings service={service} current={sub} siblings={siblings} />
+      <SubServiceHero
+        service={{ slug: service.slug, name: service.name }}
+        sub={{
+          service: sub.service,
+          slug: sub.slug,
+          name: sub.name,
+          intro: sub.intro,
+          cover: sub.cover,
+          sectionTitles: sub.sections.map((section) => section.title),
+        }}
+        stop={siblings.indexOf(sub) + 1}
+        total={siblings.length}
+      />
+      <SubServiceRoute sub={{ name: sub.name, sections: sub.sections }} />
+      <SubServiceSiblings
+        service={{ slug: service.slug, name: service.name }}
+        current={{ slug: sub.slug }}
+        siblings={siblings.map((item) => ({
+          service: item.service,
+          slug: item.slug,
+          name: item.name,
+          cover: item.cover,
+        }))}
+      />
       <StartProject />
     </article>
   );

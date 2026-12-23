@@ -979,10 +979,10 @@ export function splitTitle(title: PortfolioTitle) {
   return [{ text: words.slice(0, cut).join(" ") }, { text: words.slice(cut).join(" "), accent: true }];
 }
 
-export const workCount = (detail: PortfolioDetail) =>
+export const workCount = (detail: Pick<PortfolioDetail, "groups">) =>
   detail.groups.reduce((total, group) => total + group.items.length, 0);
 
-export const workNoun = (detail: PortfolioDetail) => {
+export const workNoun = (detail: Pick<PortfolioDetail, "groups">) => {
   const kind = detail.groups[0]?.items[0]?.kind;
   if (kind === "youtube") return "films";
   if (kind === "video") return "videos";

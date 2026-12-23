@@ -12,7 +12,12 @@ import type { SubService } from "@/lib/sub-services-data";
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
-type Props = { service: ServiceDetail; sub: SubService; stop: number; total: number };
+export type SubServiceHeroService = Pick<ServiceDetail, "slug" | "name">;
+export type SubServiceHeroSub = Pick<SubService, "service" | "slug" | "name" | "intro" | "cover"> & {
+  sectionTitles: string[];
+};
+
+type Props = { service: SubServiceHeroService; sub: SubServiceHeroSub; stop: number; total: number };
 
 export function SubServiceHero({ service, sub, stop, total }: Props) {
   const rootRef = useRef<HTMLElement>(null);
@@ -50,7 +55,7 @@ export function SubServiceHero({ service, sub, stop, total }: Props) {
     { scope: rootRef, dependencies: [ready, reduced] },
   );
 
-  const ticker = [...sub.sections.map((section) => section.title), service.name];
+  const ticker = [...sub.sectionTitles, service.name];
   const titleLines: HmLine[] = [{ text: sub.name }, { text: "routed to results.", accent: true }];
 
   return (
@@ -105,7 +110,7 @@ export function SubServiceHero({ service, sub, stop, total }: Props) {
 
           <ul data-hm-fade className="ssd-hero-facts">
             <li>
-              <strong>{pad(sub.sections.length)}</strong> checkpoints
+              <strong>{pad(sub.sectionTitles.length)}</strong> checkpoints
             </li>
             <li>
               <strong>18+</strong> years on Indian roads
@@ -154,7 +159,7 @@ export function SubServiceHero({ service, sub, stop, total }: Props) {
             </p>
             <p className="ssd-ticket-row">
               <span>Via</span>
-              {pad(sub.sections.length)} checkpoints
+              {pad(sub.sectionTitles.length)} checkpoints
             </p>
           </div>
         </div>

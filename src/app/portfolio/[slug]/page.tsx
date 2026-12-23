@@ -7,7 +7,7 @@ import { PortfolioBlockSection, PortfolioIntro } from "@/components/portfolio/de
 import { PortfolioMore } from "@/components/portfolio/detail/PortfolioMore";
 import { PortfolioWork } from "@/components/portfolio/detail/PortfolioWork";
 import { PortfolioCta } from "@/components/portfolio/PortfolioCta";
-import { getPortfolioDetail, PORTFOLIO_DETAILS, splitTitle } from "@/lib/portfolio-pages";
+import { getPortfolioDetail, PORTFOLIO_DETAILS, splitTitle, workCount, workNoun } from "@/lib/portfolio-pages";
 import { AGENCY_KEYWORDS, pageMetadata } from "@/lib/seo";
 import "@/styles/portfolio/detail.css";
 
@@ -38,13 +38,32 @@ export default async function PortfolioDetailPage({ params }: { params: Promise<
 
   const blocksStart = 4;
   const faqKm = blocksStart + detail.blocks.length;
+  const picks = detail.groups.flatMap((group) => group.items).slice(0, 2);
 
   return (
     <article className="pf-page pfd-page" data-tone={detail.tone}>
-      <PortfolioDetailHero detail={detail} />
-      <PortfolioWork detail={detail} km={km(1)} />
+      <PortfolioDetailHero
+        detail={{
+          name: detail.name,
+          h1: detail.h1,
+          tagline: detail.tagline,
+          cover: detail.cover,
+          picks,
+          count: workCount(detail),
+          noun: workNoun(detail),
+        }}
+      />
+      <PortfolioWork
+        detail={{
+          name: detail.name,
+          workTitle: detail.workTitle,
+          workLede: detail.workLede,
+          groups: detail.groups,
+        }}
+        km={km(1)}
+      />
       <PortfolioMore slug={detail.slug} km={km(2)} />
-      <PortfolioIntro detail={detail} km={km(3)} />
+      <PortfolioIntro detail={{ name: detail.name, intro: detail.intro }} km={km(3)} />
       {detail.blocks.map((block, index) => (
         <PortfolioBlockSection key={String(block.title)} block={block} km={km(blocksStart + index)} index={index} />
       ))}

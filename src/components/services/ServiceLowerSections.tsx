@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 import { PORTFOLIO_HIGHLIGHT_STORAGE_KEY } from "@/lib/portfolio";
 import { getServiceCreatives } from "@/lib/service-creatives";
 import { SERVICE_ICONS } from "@/lib/service-icons";
-import { getServiceLayout } from "@/lib/service-layout";
+import type { getServiceLayout } from "@/lib/service-layout";
 import type { ServiceDetail } from "@/lib/services-data";
 
 const PROCESS_LABELS = ["Inspect", "Plan the route", "Drive in sprints", "Service stop"];
@@ -28,18 +28,42 @@ const PORTFOLIO_HIGHLIGHT_BY_SERVICE: Record<string, string> = {
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
+export type ServiceLowerData = Pick<ServiceDetail, "slug" | "name" | "process" | "stats">;
+export type ServiceLowerRelated = Pick<ServiceDetail, "slug" | "name">;
+export type ServiceLowerLayout = Pick<
+  ReturnType<typeof getServiceLayout>,
+  | "wallKicker"
+  | "wallTitle"
+  | "wallHiddenHeading"
+  | "wallLede"
+  | "processTitle"
+  | "intentKicker"
+  | "intentTitle"
+  | "intentPoints"
+  | "intentTape"
+  | "proofTitle"
+  | "proofHiddenHeading"
+  | "proofDisclaimer"
+  | "hideProof"
+>;
+
 type ServiceLowerSectionsProps = {
-  service: ServiceDetail;
-  relatedServices: ServiceDetail[];
+  service: ServiceLowerData;
+  layout: ServiceLowerLayout;
+  relatedServices: ServiceLowerRelated[];
 };
 
-export function ServiceLowerSections({ service, relatedServices }: ServiceLowerSectionsProps) {
-  const layout = getServiceLayout(service);
-
+export function ServiceLowerSections({ service, layout, relatedServices }: ServiceLowerSectionsProps) {
   return (
     <>
-      <ServiceCreatives service={service} />
-      <ServiceProcess service={service} />
+      <ServiceCreatives
+        slug={service.slug}
+        wallKicker={layout.wallKicker}
+        wallTitle={layout.wallTitle}
+        wallHiddenHeading={layout.wallHiddenHeading}
+        wallLede={layout.wallLede}
+      />
+      <ServiceProcess process={service.process} processTitle={layout.processTitle} />
       <ServiceWhy
         slug={service.slug}
         kicker={layout.intentKicker}
@@ -47,22 +71,41 @@ export function ServiceLowerSections({ service, relatedServices }: ServiceLowerS
         points={layout.intentPoints}
         tape={layout.intentTape}
       />
-      {layout.hideProof ? null : <ServiceProof service={service} relatedServices={relatedServices} />}
+      {layout.hideProof ? null : (
+        <ServiceProof
+          stats={service.stats}
+          proofTitle={layout.proofTitle}
+          proofHiddenHeading={layout.proofHiddenHeading}
+          proofDisclaimer={layout.proofDisclaimer}
+          relatedServices={relatedServices}
+        />
+      )}
     </>
   );
 }
 
-function ServiceCreatives({ service }: { service: ServiceDetail }) {
+function ServiceCreatives({
+  slug,
+  wallKicker,
+  wallTitle,
+  wallHiddenHeading,
+  wallLede,
+}: {
+  slug: string;
+  wallKicker: string;
+  wallTitle: string;
+  wallHiddenHeading?: string;
+  wallLede: string;
+}) {
   const rootRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLUListElement>(null);
   const [slide, setSlide] = useState({ index: 0, atStart: true, atEnd: false });
   const { reduced } = useMotion();
   useHomeReveal(rootRef);
-  const { wall } = getServiceCreatives(service.slug);
-  const { wallKicker, wallTitle, wallHiddenHeading, wallLede } = getServiceLayout(service);
+  const { wall } = getServiceCreatives(slug);
   const portfolioHref =
-    service.slug === "digital-marketing" ? "/case-study#download-outlooks" : "/portfolio";
-  const portfolioHighlight = PORTFOLIO_HIGHLIGHT_BY_SERVICE[service.slug];
+    slug === "digital-marketing" ? "/case-study#download-outlooks" : "/portfolio";
+  const portfolioHighlight = PORTFOLIO_HIGHLIGHT_BY_SERVICE[slug];
 
   const syncSlide = useCallback(() => {
     const grid = gridRef.current;
@@ -129,7 +172,7 @@ function ServiceCreatives({ service }: { service: ServiceDetail }) {
               {wallLede}
             </p>
           </div>
-          {service.slug !== "ai-services" && (
+          {slug !== "ai-services" && (
             <TransitionLink
               data-hm-fade
               href={portfolioHref}
@@ -225,10 +268,15 @@ function ServiceCreatives({ service }: { service: ServiceDetail }) {
   );
 }
 
-function ServiceProcess({ service }: { service: ServiceDetail }) {
+function ServiceProcess({
+  process,
+  processTitle,
+}: {
+  process: ServiceDetail["process"];
+  processTitle: string;
+}) {
   const rootRef = useRef<HTMLElement>(null);
   useHomeReveal(rootRef);
-  const { processTitle } = getServiceLayout(service);
 
   return (
     <section ref={rootRef} id="roadmap" className="hm sd-process" aria-labelledby="sd-process-title">
@@ -242,7 +290,7 @@ function ServiceProcess({ service }: { service: ServiceDetail }) {
         </header>
 
         <ol className="sd-stops">
-          {service.process.slice(0, 4).map((step, index) => (
+          {process.slice(0, 4).map((step, index) => (
             <li data-hm-fade key={step.step} className="sd-stop">
               <span className="sd-stone" aria-hidden>
                 <span className="sd-stone-km">{step.km}</span>
@@ -317,10 +365,21 @@ function ServiceWhy({
   );
 }
 
-function ServiceProof({ service, relatedServices }: ServiceLowerSectionsProps) {
+function ServiceProof({
+  stats,
+  proofTitle,
+  proofHiddenHeading,
+  proofDisclaimer,
+  relatedServices,
+}: {
+  stats: ServiceDetail["stats"];
+  proofTitle: string;
+  proofHiddenHeading?: string;
+  proofDisclaimer: string;
+  relatedServices: ServiceLowerRelated[];
+}) {
   const rootRef = useRef<HTMLElement>(null);
   useHomeReveal(rootRef);
-  const { proofTitle, proofHiddenHeading, proofDisclaimer } = getServiceLayout(service);
 
   return (
     <section ref={rootRef} id="stats" className="hm sd-proof" aria-labelledby="sd-proof-title">
@@ -340,7 +399,7 @@ function ServiceProof({ service, relatedServices }: ServiceLowerSectionsProps) {
         </header>
 
         <ul className="sd-receipts">
-          {service.stats.map((stat, index) => (
+          {stats.map((stat, index) => (
             <li data-hm-fade key={stat.label} className="sd-receipt">
               <p className="sd-receipt-top">
                 <span>Receipt {pad(index + 1)}</span>
