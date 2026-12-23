@@ -168,9 +168,9 @@ export default async function SubServicePage({
         title={
           service.slug === "ai-services"
             ? [
-                { text: layout.faqTitle.lead },
-                { text: layout.faqTitle.accent, accent: true },
-              ]
+              { text: layout.faqTitle.lead },
+              { text: layout.faqTitle.accent, accent: true },
+            ]
             : SERVICE_FAQ_TITLE
         }
         lede={null}
@@ -179,14 +179,14 @@ export default async function SubServicePage({
       <StartProject
         {...(service.slug === "print-advertising" /* || service.slug === "news-paper" */
           ? {
-              title: "Get a Free Consultation for Your Newspaper & Print Advertising Campaign.",
-              pills: [
-                "Newspaper Advertising",
-                "Print Advertising",
-                "Magazine Advertising",
-                "Media Planning",
-              ],
-            }
+            title: "Get a Free Consultation for Your Brand",
+            pills: [
+              "Newspaper Advertising",
+              "Print Advertising",
+              "Magazine Advertising",
+              "Media Planning",
+            ],
+          }
           : {})}
       />
     </article>

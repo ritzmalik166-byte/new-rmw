@@ -21,7 +21,7 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
     image: "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=1400&q=80",
   },
   "creative-services": {
-    title: "Ritz Media World | Creative Services Agency India",
+    title: "Creative Services Agency in India | Ritz Media World",
     description:
       "Bring your brand to life with Ritz Media World's creative services, from logo and graphic design to branding, packaging, and print advertising solutions.",
     image: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1400&q=80",
