@@ -27,7 +27,9 @@ type Entry = { item: PortfolioWorkItem; group: string; number: number };
 
 const captionOf = (item: PortfolioWorkItem) => item.caption;
 
-export function PortfolioWork({ detail, km }: { detail: PortfolioDetail; km: string }) {
+export type PortfolioWorkData = Pick<PortfolioDetail, "name" | "workTitle" | "workLede" | "groups">;
+
+export function PortfolioWork({ detail, km }: { detail: PortfolioWorkData; km: string }) {
   const rootRef = useRef<HTMLElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const navRef = useRef<HTMLElement>(null);

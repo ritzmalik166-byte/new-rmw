@@ -16,24 +16,45 @@ export const WHATSAPP_HREF = `https://wa.me/${DIGITS}?text=${encodeURIComponent(
 /* Hidden until the page's first section (the hero) has scrolled past the header. */
 function usePastHero() {
   const pathname = usePathname();
-  const [past, setPast] = useState(false);
+  const [everShown, setEverShown] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    let mountRaf = 0;
+    let showRaf = 0;
+    let shown = false;
+
     const check = () => {
       const hero = document.querySelector("main section, main header");
       const bottom = hero ? hero.getBoundingClientRect().bottom : window.innerHeight - window.scrollY;
-      setPast(bottom < 80);
+      const next = bottom < 80;
+      if (!next) {
+        window.cancelAnimationFrame(showRaf);
+        setVisible(false);
+        return;
+      }
+      if (!shown) {
+        shown = true;
+        setEverShown(true);
+        window.cancelAnimationFrame(showRaf);
+        showRaf = window.requestAnimationFrame(() => setVisible(true));
+        return;
+      }
+      setVisible(true);
     };
-    check();
+
+    mountRaf = window.requestAnimationFrame(check);
     window.addEventListener("scroll", check, { passive: true });
     window.addEventListener("resize", check);
     return () => {
+      window.cancelAnimationFrame(mountRaf);
+      window.cancelAnimationFrame(showRaf);
       window.removeEventListener("scroll", check);
       window.removeEventListener("resize", check);
     };
   }, [pathname]);
 
-  return past;
+  return { everShown, visible };
 }
 
 /* Parking runs in two steps so the CSS can choreograph them: glide + split first,
@@ -93,7 +114,7 @@ function useFooterDock() {
 }
 
 export function FloatingContact() {
-  const visible = usePastHero();
+  const { everShown, visible } = usePastHero();
   const { parked, expanded } = useFooterDock();
   const ruby = useContext(RubyContext);
 
@@ -101,6 +122,8 @@ export function FloatingContact() {
     document.body.classList.toggle("has-floating-contact", visible);
     return () => document.body.classList.remove("has-floating-contact");
   }, [visible]);
+
+  if (!everShown) return null;
 
   return (
     <div

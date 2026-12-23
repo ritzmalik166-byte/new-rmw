@@ -7,12 +7,11 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { HmArrow, HmPlate, HmTitle, useHomeReveal } from "@/components/homepage/shared";
 import { ServiceQueryCta } from "@/components/services/ServiceQueryCta";
 import { ServiceQueryForm } from "@/components/services/ServiceQueryForm";
-import { getServiceLayout } from "@/lib/service-layout";
 import type { ServiceDetail } from "@/lib/services-data";
-import type { SubService } from "@/lib/sub-services-data";
+import type { getServiceLayout } from "@/lib/service-layout";
 
 const pad = (value: number) => String(value).padStart(2, "0");
-const subHref = (sub: SubService) => `/services/${sub.service}/${sub.slug}`;
+const subHref = (sub: { service: string; slug: string }) => `/services/${sub.service}/${sub.slug}`;
 
 function NavArrow({ direction }: { direction: "prev" | "next" }) {
   return (
@@ -53,9 +52,40 @@ const PAGE_SETTLE_MS = 1000;
 const HASH_SCROLL_DURATION = 1.6;
 const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
-type Props = { service: ServiceDetail; subServices?: SubService[] };
+export type ServiceRouteData = Pick<
+  ServiceDetail,
+  "slug" | "name" | "heading" | "problemHeading" | "shortDescription" | "definitionLabel" | "definitionText" | "capabilities"
+>;
 
-export function ServiceRouteSection({ service, subServices = [] }: Props) {
+export type ServiceRouteSubService = {
+  service: string;
+  slug: string;
+  name: string;
+  intro: string;
+  sectionTitles: string[];
+};
+
+export type ServiceRouteLayout = Pick<
+  ReturnType<typeof getServiceLayout>,
+  | "problemSummary"
+  | "problemFlags"
+  | "planKicker"
+  | "planTitle"
+  | "planHeading"
+  | "planLede"
+  | "planClosing"
+  | "planCta"
+  | "queryLede"
+  | "requirementsSign"
+>;
+
+type Props = {
+  service: ServiceRouteData;
+  subServices?: ServiceRouteSubService[];
+  layout: ServiceRouteLayout;
+};
+
+export function ServiceRouteSection({ service, subServices = [], layout }: Props) {
   const rootRef = useRef<HTMLElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const boardRef = useRef<HTMLDivElement>(null);
@@ -76,7 +106,7 @@ export function ServiceRouteSection({ service, subServices = [] }: Props) {
         return {
           ...cap,
           slug: cap.subService,
-          details: cap.details ?? sub?.sections.map((section) => section.title),
+          details: cap.details ?? sub?.sectionTitles,
           href: sub ? subHref(sub) : undefined,
         };
       })
@@ -85,7 +115,7 @@ export function ServiceRouteSection({ service, subServices = [] }: Props) {
           title: sub.name,
           slug: sub.slug as string | undefined,
           copy: sub.intro,
-          details: sub.sections.map((section) => section.title),
+          details: sub.sectionTitles,
           href: subHref(sub) as string | undefined,
         }))
       : service.capabilities.map((cap) => ({
@@ -93,7 +123,6 @@ export function ServiceRouteSection({ service, subServices = [] }: Props) {
           slug: cap.subService,
           href: undefined as string | undefined,
         }));
-  const layout = getServiceLayout(service, capabilities.length);
   const slugKey = capabilities.map((item) => item.slug ?? "").join("|");
 
   /* `#<sub-service-slug>` opens that stop on the board and brings the board into view. */

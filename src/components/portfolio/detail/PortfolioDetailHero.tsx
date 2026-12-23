@@ -7,20 +7,26 @@ import { HmArrow, HmStamp, HmTitle, useFitTitle, useHomeReveal } from "@/compone
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import { useMotion } from "@/components/providers/MotionProvider";
 import { gsap, registerGsap } from "@/lib/gsap";
-import { type PortfolioDetail, workCount, workNoun } from "@/lib/portfolio-pages";
+import { type PortfolioDetail, type PortfolioWorkItem } from "@/lib/portfolio-pages";
 import { useAutoplayVideos } from "./useAutoplayVideos";
 import { WorkThumb } from "./WorkThumb";
 
 registerGsap();
 
-export function PortfolioDetailHero({ detail }: { detail: PortfolioDetail }) {
+export type PortfolioDetailHeroData = Pick<PortfolioDetail, "name" | "h1" | "tagline" | "cover"> & {
+  picks: PortfolioWorkItem[];
+  count: number;
+  noun: string;
+};
+
+export function PortfolioDetailHero({ detail }: { detail: PortfolioDetailHeroData }) {
   const rootRef = useRef<HTMLElement>(null);
   const { ready, reduced } = useMotion();
   useHomeReveal(rootRef, "top 90%");
   useFitTitle(rootRef, "#pfd-hero-title");
   useAutoplayVideos(rootRef);
 
-  const picks = detail.groups.flatMap((group) => group.items).slice(0, 2);
+  const { picks } = detail;
 
   useGSAP(
     () => {
@@ -70,7 +76,7 @@ export function PortfolioDetailHero({ detail }: { detail: PortfolioDetail }) {
           <p data-hm-fade className="hm-kicker">
             <span className="hm-pill">Portfolio</span>
             <span>
-              {workCount(detail)} {workNoun(detail)} · {detail.name}
+              {detail.count} {detail.noun} · {detail.name}
             </span>
           </p>
 

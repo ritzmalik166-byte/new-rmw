@@ -11,7 +11,9 @@ registerGsap();
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
-export function PortfolioIntro({ detail, km }: { detail: PortfolioDetail; km: string }) {
+export type PortfolioIntroData = Pick<PortfolioDetail, "name" | "intro">;
+
+export function PortfolioIntro({ detail, km }: { detail: PortfolioIntroData; km: string }) {
   const rootRef = useRef<HTMLElement>(null);
   useHomeReveal(rootRef);
 
