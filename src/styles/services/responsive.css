@@ -45,7 +45,7 @@
   }
 
   .svc-radio-title {
-    font-size: clamp(36px, 4.5vw, 48px);
+    font-size: clamp(36px, 4.5vw, var(--service-heading-size));
   }
 
   .svc-radio-lede {
@@ -263,7 +263,7 @@
 /* Web and Radio section headings match the other service headings (48px / 38px). */
 .svc-web .svc-web-title,
 .svc-radio .svc-radio-title {
-  font-size: 48px;
+  font-size: var(--service-heading-size);
   line-height: 1.1;
 }
 
@@ -271,5 +271,16 @@
   .svc-web .svc-web-title,
   .svc-radio .svc-radio-title {
     font-size: 38px;
+  }
+}
+
+@media (min-width: 981px) {
+  .svc-page .svc-star-title,
+  .svc-page .svc-dm-title,
+  .svc-page .svc-print-title,
+  .svc-page .svc-render-title,
+  .svc-page .svc-ai-title,
+  .svc-page .svc-ind-title {
+    font-size: var(--service-heading-size);
   }
 }

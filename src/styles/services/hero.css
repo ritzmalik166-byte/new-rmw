@@ -96,7 +96,7 @@
   }
 
   .svch-title {
-    font-size: min(clamp(40px, 4.4vw, 64px), 8.8cqi);
+    font-size: min(var(--service-heading-size), 8.8cqi);
   }
 
   .svch-line-inner {

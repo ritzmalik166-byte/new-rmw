@@ -718,17 +718,23 @@
   }
 }
 
+/* Uppercase PX keeps postcss-pxtorem from scaling headings on wide screens. */
+.sd-page,
+.svc-page {
+  --service-heading-size: 48PX;
+}
+
 /* Service pages: every section heading is 48px on tablet and desktop. */
 @media (min-width: 721px) {
   .sd-page .hm-title,
   .sd-page .audit-title,
   .sd-why:is([data-service="print-advertising"], [data-service="news-paper"]) .hm-title {
-    font-size: 48px;
+    font-size: var(--service-heading-size);
   }
 
   /* Hero titles keep their overflow guard so long names still fit one line. */
   .sd-page .sd-hero .hm-title.is-line-locked,
   .sd-page .ssd-hero .hm-title.is-line-locked {
-    font-size: min(48px, calc(100cqi / (var(--title-chars, 24) * 0.5)));
+    font-size: min(var(--service-heading-size), calc(100cqi / (var(--title-chars, 24) * 0.5)));
   }
 }
