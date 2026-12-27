@@ -58,7 +58,7 @@ const tools = (prompt: string) => {
 
 type Props = { name: string; url: string; className?: string; style?: React.CSSProperties };
 
-export function AskAiSummary({ name, url, className = '', style }: Props) {
+function AskAiSummaryLinks({ name, url, className = '', style }: Props) {
   const prompt = buildPrompt(name, url);
   const list = tools(prompt);
   const [copied, setCopied] = useState(false);
@@ -108,4 +108,11 @@ export function AskAiSummary({ name, url, className = '', style }: Props) {
       <style>{`.askai__btn:hover,.askai__btn:focus-visible{transform:translateY(-3px);box-shadow:0 6px 16px rgba(0,0,0,.28)}.askai__btn svg{width:100%;height:100%;display:block}`}</style>
     </div>
   );
+}
+
+/** Hidden for now. Set to true to show the "Ask AI for a summary" links again. */
+const SHOW_AI_SUMMARY = false;
+
+export function AskAiSummary(props: Props) {
+  return SHOW_AI_SUMMARY ? <AskAiSummaryLinks {...props} /> : null;
 }
