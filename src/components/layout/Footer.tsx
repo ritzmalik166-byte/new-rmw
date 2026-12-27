@@ -16,6 +16,7 @@ import {
   PhoneGlyph,
   TypeEmail,
 } from "./FooterContact";
+import { AskAiSummary } from "./AskAiSummary";
 
 registerGsap();
 gsap.registerPlugin(useGSAP);
@@ -201,6 +202,7 @@ export function Footer() {
               </li>
             ))}
           </ul>
+          <AskAiSummary name={site.fullName} url="https://www.ritzmediaworld.com" style={{ marginLeft: "auto", fontSize: "1.05rem" }} />
         </div>
       </div>
 
