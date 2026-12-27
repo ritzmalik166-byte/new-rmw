@@ -49,9 +49,9 @@ const tools = (prompt: string) => {
   const q = encodeURIComponent(prompt);
   return [
     { id: 'chatgpt' as keyof typeof ICONS, label: 'ChatGPT', href: `https://chatgpt.com/?hints=search&q=${q}` , copy: false, bg: '#fff', fg: '#000', size: 26 },
-    { id: 'perplexity' as keyof typeof ICONS, label: 'Perplexity', href: `https://www.perplexity.ai/search?q=${q}` , copy: false, bg: '#091717', fg: '#20B8CD', size: 32 },
     { id: 'claude' as keyof typeof ICONS, label: 'Claude', href: `https://claude.ai/new?q=${q}` , copy: false, bg: '#D97757', fg: '#fff', size: 32 },
     { id: 'gemini' as keyof typeof ICONS, label: 'Google Gemini (AI Mode)', href: `https://www.google.com/search?udm=50&q=${q}` , copy: false, bg: '#fff', fg: '#000', size: 34 },
+    { id: 'perplexity' as keyof typeof ICONS, label: 'Perplexity', href: `https://www.perplexity.ai/search?q=${q}` , copy: false, bg: '#091717', fg: '#20B8CD', size: 32 },
     { id: 'grok' as keyof typeof ICONS, label: 'Grok', href: `https://grok.com/?q=${q}`, copy: false, bg: '#000', fg: '#fff', size: 30 },
   ];
 };
