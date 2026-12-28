@@ -1,5 +1,6 @@
 import { getBlogsOrEmpty, normalizeImage } from "@/lib/blogs";
 import { loadCaseStudyList } from "@/lib/case-studies";
+import { FOUNDERS } from "@/lib/founders";
 import { PORTFOLIO_DETAILS } from "@/lib/portfolio-pages";
 import { SEO_ORIGIN } from "@/lib/seo";
 import { getAllServices } from "@/lib/services-data";
@@ -106,6 +107,14 @@ export async function getPosts(): Promise<Post[]> {
   }
 
   return [...posts.values()];
+}
+
+export function getFounderImageEntry(): SitemapEntry {
+  return {
+    path: "/about.html",
+    priority: 0.8,
+    images: FOUNDERS.map(({ photo, alt }) => ({ url: `${SEO_ORIGIN}${photo.src}`, title: alt })),
+  };
 }
 
 export function getSubServiceImageEntries(): SitemapEntry[] {

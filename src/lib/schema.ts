@@ -1,25 +1,67 @@
 import type { Blog } from "@/lib/blogs";
 import { extractFaqsFromHtml, htmlToText } from "@/lib/blog-faq";
+import { FOUNDERS, type Founder } from "@/lib/founders";
 import { SEO_ORIGIN } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 export type Crumb = { name: string; path: string };
 
+const ORGANIZATION_ID = `${SEO_ORIGIN}/#organization`;
+const ABOUT_URL = `${SEO_ORIGIN}/about.html`;
+
 const ORGANIZATION = {
   "@type": "Organization",
+  "@id": ORGANIZATION_ID,
   name: "Ritz Media World",
   url: SEO_ORIGIN,
   logo: { "@type": "ImageObject", url: `${SEO_ORIGIN}/logo.png` },
 };
 
+function founderJsonLd(founder: Founder) {
+  const imageUrl = `${SEO_ORIGIN}${founder.photo.src}`;
+  return {
+    "@type": "Person",
+    "@id": `${ABOUT_URL}#${founder.id}`,
+    name: founder.name,
+    alternateName: founder.alternateName,
+    jobTitle: founder.jobTitle,
+    description: founder.lede,
+    url: ABOUT_URL,
+    image: {
+      "@type": "ImageObject",
+      "@id": `${ABOUT_URL}#${founder.id}-image`,
+      url: imageUrl,
+      contentUrl: imageUrl,
+      width: founder.photo.width,
+      height: founder.photo.height,
+      caption: founder.alt,
+    },
+    worksFor: { "@id": ORGANIZATION_ID },
+  };
+}
+
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": `${SEO_ORIGIN}/#organization`,
+    "@id": ORGANIZATION_ID,
     name: "Ritz Media World",
     alternateName: "RMW",
     url: `${SEO_ORIGIN}/`,
     logo: `${SEO_ORIGIN}/logo.png`,
+    description: site.footer.blurb,
+    foundingDate: "2008-08",
+    founder: FOUNDERS.map(founderJsonLd),
+    email: site.footer.email,
+    telephone: "+91-9220516777",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "7th Floor, Tower A2, Corporate Park, Sector 142",
+      addressLocality: "Noida",
+      addressRegion: "Uttar Pradesh",
+      postalCode: "201305",
+      addressCountry: "IN",
+    },
     contactPoint: {
       "@type": "ContactPoint",
       telephone: "+91-9220516777",
@@ -44,7 +86,7 @@ export function websiteJsonLd() {
     "@id": `${SEO_ORIGIN}/#website`,
     name: "Ritz Media World",
     url: `${SEO_ORIGIN}/`,
-    publisher: { "@id": `${SEO_ORIGIN}/#organization` },
+    publisher: { "@id": ORGANIZATION_ID },
     potentialAction: {
       "@type": "SearchAction",
       target: {
@@ -53,6 +95,19 @@ export function websiteJsonLd() {
       },
       "query-input": "required name=search_term_string",
     },
+  };
+}
+
+export function aboutPageJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${ABOUT_URL}#webpage`,
+    url: ABOUT_URL,
+    name: "About Ritz Media World",
+    isPartOf: { "@id": `${SEO_ORIGIN}/#website` },
+    mainEntity: { "@id": ORGANIZATION_ID },
+    mentions: FOUNDERS.map(({ id }) => ({ "@id": `${ABOUT_URL}#${id}` })),
   };
 }
 
