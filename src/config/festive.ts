@@ -1,4 +1,4 @@
-export const CHRISTMAS_THEME = true;
+export const CHRISTMAS_THEME = false;
 
 export const DIWALI_THEME = false;
 
