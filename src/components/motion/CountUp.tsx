@@ -33,11 +33,11 @@ export function CountUp({
         return;
       }
 
-      const counter = { value: 0 };
       let started = false;
       const animate = () => {
         if (started) return;
         started = true;
+        const counter = { value: 0 };
         gsap.to(counter, {
           value,
           duration: 2.6,
@@ -45,12 +45,21 @@ export function CountUp({
           onUpdate: () => {
             element.textContent = `${prefix}${Math.round(counter.value)}${suffix}`;
           },
+          onComplete: () => {
+            element.textContent = `${prefix}${value}${suffix}`;
+          },
         });
       };
 
       const observer = new IntersectionObserver(
         ([entry]) => {
           if (!entry?.isIntersecting) return;
+          // Tall non-scrolling renderers (e.g. crawlers) must keep the final number instead of resetting to 0.
+          if (window.innerHeight > 1600 && window.scrollY === 0) {
+            element.textContent = `${prefix}${value}${suffix}`;
+            observer.disconnect();
+            return;
+          }
           animate();
           observer.disconnect();
         },
@@ -65,7 +74,9 @@ export function CountUp({
 
   return (
     <span ref={ref} className={className} suppressHydrationWarning>
-      {prefix}0{suffix}
+      {prefix}
+      {value}
+      {suffix}
     </span>
   );
 }
