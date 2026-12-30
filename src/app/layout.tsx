@@ -9,6 +9,7 @@ import { ThemeFilters } from "@/components/layout/ThemeFilters";
 import { ThemeSurfaces } from "@/components/layout/ThemeSurfaces";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { professionalServiceJsonLd } from "@/lib/organization-schema";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/schema";
 import { SEO_ORIGIN } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -154,6 +155,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
+        <JsonLd data={professionalServiceJsonLd()} />
       </head>
       <body
         className="bg-background font-sans text-foreground"
