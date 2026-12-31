@@ -43,7 +43,7 @@ const ICONS = {
 };
 
 const buildPrompt = (name: string, url: string) =>
-  `Summary of ${name} (${url}) — search the web.`;
+  `Summary of ${name} (${url})`;
 
 const tools = (prompt: string) => {
   const q = encodeURIComponent(prompt);
