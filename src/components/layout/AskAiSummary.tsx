@@ -43,7 +43,7 @@ const ICONS = {
 };
 
 const buildPrompt = (name: string, url: string) =>
-  `Summary of ${name} (${url}) — search the web.`;
+  `Summary of ${name} (${url})`;
 
 const tools = (prompt: string) => {
   const q = encodeURIComponent(prompt);
@@ -105,13 +105,13 @@ function AskAiSummaryLinks({ name, url, className = '', style }: Props) {
           Prompt copied — paste it (Ctrl+V) and press send.
         </p>
       )}
-      <style>{`.askai__btn:hover,.askai__btn:focus-visible{transform:translateY(-3px);box-shadow:0 6px 16px rgba(0,0,0,.28)}.askai__btn svg{width:100%;height:100%;display:block}`}</style>
+      <style>{`.askai__btn:hover,.askai__btn:focus-visible{transform:translateY(-3px);box-shadow:0 6px 16px rgba(0,0,0,.28)}.askai__btn svg{width:100%;height:100%;display:block}@media (max-width:999px){.askai{margin-left:0!important}}`}</style>
     </div>
   );
 }
 
-/** Hidden for now. Set to true to show the "Ask AI for a summary" links again. */
-const SHOW_AI_SUMMARY = false;
+/** Set to false to hide the "Ask AI for a summary" links. */
+const SHOW_AI_SUMMARY = true;
 
 export function AskAiSummary(props: Props) {
   return SHOW_AI_SUMMARY ? <AskAiSummaryLinks {...props} /> : null;
