@@ -10,7 +10,8 @@ import { ThemeSurfaces } from "@/components/layout/ThemeSurfaces";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { professionalServiceJsonLd } from "@/lib/organization-schema";
-import { organizationJsonLd, websiteJsonLd } from "@/lib/schema";
+import { websiteJsonLd } from "@/lib/schema";
+// organizationJsonLd,
 import { SEO_ORIGIN } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
@@ -153,7 +154,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: GA_INIT }} />
         <script defer src="https://analytics-api.ritzmediaworld.com/tracker.js" data-site-id="site_i4cb3qgotapg" />
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
-        <JsonLd data={organizationJsonLd()} />
+        {/* <JsonLd data={organizationJsonLd()} /> */}
         <JsonLd data={websiteJsonLd()} />
         <JsonLd data={professionalServiceJsonLd()} />
       </head>
